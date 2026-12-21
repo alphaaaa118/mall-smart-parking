@@ -631,6 +631,16 @@ function render() {
         for (const [id, info] of reg) regGrid.appendChild(makeBay(id, info));
     }
 }
+async function loadInitial() {
+    try {
+        const res = await fetch("/state");
+        if (res.ok) {
+            latestData = await res.json();
+            render();
+        }
+    } catch (e) {}
+}
+loadInitial();
 const proto = location.protocol === "https:" ? "wss" : "ws";
 const ws = new WebSocket(proto + "://" + location.host + "/ws");
 ws.onmessage = (e) => {
@@ -645,6 +655,10 @@ ws.onmessage = (e) => {
 @app.get("/", response_class=HTMLResponse)
 async def dashboard():
     return HTML_PAGE
+
+@app.get("/state")
+async def get_state():
+    return {"levels": LEVELS, "bays": get_snapshot(), "alerts": security_alerts}
 
 @app.get("/spots")
 async def get_spots():

@@ -13,33 +13,51 @@ OFFLINE_TIMEOUT = 15.0
 RESERVE_MINUTES = 30
 DB_PATH = "parking_multimall.db"
 
+# Ordered from central KL outwards via "kl_rank".
+# Real GPS "coords" are populated for "Nearest to Me" sorting & multi-app navigation.
 MALLS = {
-    "IOI": {
-        "name": "IOI City Mall",
-        "city": "Putrajaya",
-        "tag": "Largest Mall • 120kW Superchargers",
+    "PAV": {
+        "name": "Pavilion KL",
+        "aliases": "pav pavi pavilion bukit bintang kl",
+        "city": "Bukit Bintang, Kuala Lumpur",
+        "coords": "3.1492,101.7135",
+        "kl_rank": 1,
+        "tag": "Premier Luxury • Valet & DC Fast Charge",
         "levels": {
-            "P1": "Zone P1 - East Wing & Ice Rink",
-            "P2": "Zone P2 - West Wing & Symphony Walk",
-            "P3": "Zone P3 - District 21 & Atrium",
+            "B1": "Basement 1 - Couture & Main Entrance",
+            "B2": "Basement 2 - Connection & Food Republic",
+            "B3": "Basement 3 - Parkson & Elite Wing",
+        },
+        "level_coords": {
+            "B1": "",
+            "B2": "",
+            "B3": "",
         },
         "reg_count": 8,
-        "reg_fee": 5.00,
-        "ev_fee": 10.00,
+        "reg_fee": 7.00,
+        "ev_fee": 12.00,
         "ev": {
-            "P1": [("IOI-P1-EV01", "120kW DC"), ("IOI-P1-EV02", "120kW DC"), ("IOI-P1-EV03", "60kW DC")],
-            "P2": [("IOI-P2-EV01", "60kW DC"), ("IOI-P2-EV02", "22kW AC")],
-            "P3": [("IOI-P3-EV01", "22kW AC"), ("IOI-P3-EV02", "11kW AC")],
+            "B1": [("PAV-B1-EV01", "120kW DC"), ("PAV-B1-EV02", "60kW DC")],
+            "B2": [("PAV-B2-EV01", "60kW DC"), ("PAV-B2-EV02", "22kW AC")],
+            "B3": [("PAV-B3-EV01", "22kW AC")],
         },
     },
     "MVM": {
         "name": "Mid Valley Megamall",
+        "aliases": "mv mvm megamall gardens",
         "city": "Kuala Lumpur",
+        "coords": "3.1175,101.6727",
+        "kl_rank": 2,
         "tag": "City Center • High-Demand Zones",
         "levels": {
             "B1": "Basement 1 - North Court & SOGO",
             "B2": "Basement 2 - Centre Court & Aeon",
             "P2": "Podium 2 - South Court & Gardens Link",
+        },
+        "level_coords": {
+            "B1": "",
+            "B2": "",
+            "P2": "",
         },
         "reg_count": 9,
         "reg_fee": 6.00,
@@ -50,13 +68,46 @@ MALLS = {
             "P2": [("MVM-P2-EV01", "60kW DC")],
         },
     },
+    "1UT": {
+        "name": "1 Utama Shopping Centre",
+        "aliases": "ou 1u one utama bandar utama pj",
+        "city": "Bandar Utama, Petaling Jaya",
+        "coords": "3.151201,101.614540",
+        "kl_rank": 3,
+        "tag": "New & Old Wing • Multi-Zone EV Hub",
+        "levels": {
+            "B1": "Basement 1 - New Wing & Highstreet",
+            "B2": "Basement 2 - Old Wing & Jaya Grocer",
+            "P2": "Podium 2 - Oval & Rooftop Park",
+        },
+        "level_coords": {
+            "B1": "",
+            "B2": "",
+            "P2": "",
+        },
+        "reg_count": 10,
+        "reg_fee": 5.00,
+        "ev_fee": 9.00,
+        "ev": {
+            "B1": [("1UT-B1-EV01", "120kW DC"), ("1UT-B1-EV02", "60kW DC"), ("1UT-B1-EV03", "22kW AC")],
+            "B2": [("1UT-B2-EV01", "22kW AC"), ("1UT-B2-EV02", "11kW AC")],
+            "P2": [("1UT-P2-EV01", "22kW AC")],
+        },
+    },
     "PDG": {
         "name": "Paradigm Mall",
+        "aliases": "pdg paradigm kelana jaya pj",
         "city": "Petaling Jaya",
+        "coords": "3.104963,101.595367",
+        "kl_rank": 4,
         "tag": "LDP Highway • Fast AC/DC Hub",
         "levels": {
-            "B1": "Basement 1 - Tesco / Lotus's & Food",
+            "B1": "Basement 1 - Lotus's & Food Court",
             "B2": "Basement 2 - GSC Cinema & Escape",
+        },
+        "level_coords": {
+            "B1": "",
+            "B2": "",
         },
         "reg_count": 6,
         "reg_fee": 4.00,
@@ -64,6 +115,58 @@ MALLS = {
         "ev": {
             "B1": [("PDG-B1-EV01", "60kW DC"), ("PDG-B1-EV02", "22kW AC")],
             "B2": [("PDG-B2-EV01", "11kW AC"), ("PDG-B2-EV02", "7kW AC")],
+        },
+    },
+    "SWP": {
+        "name": "Sunway Pyramid",
+        "aliases": "swp sunway pyramid subang lagoon",
+        "city": "Bandar Sunway, Subang Jaya",
+        "coords": "3.0725,101.6072",
+        "kl_rank": 5,
+        "tag": "Theme Park & Hotel Link • 120kW DC",
+        "levels": {
+            "B1": "Basement 1 - Blue Atrium & Ice Rink",
+            "B2": "Basement 2 - Orange Atrium & Lagoon",
+            "CP3": "Covered P3 - Marrakesh & Sunway Resort",
+        },
+        "level_coords": {
+            "B1": "",
+            "B2": "",
+            "CP3": "",
+        },
+        "reg_count": 9,
+        "reg_fee": 5.00,
+        "ev_fee": 10.00,
+        "ev": {
+            "B1": [("SWP-B1-EV01", "120kW DC"), ("SWP-B1-EV02", "60kW DC")],
+            "B2": [("SWP-B2-EV01", "22kW AC"), ("SWP-B2-EV02", "22kW AC")],
+            "CP3": [("SWP-CP3-EV01", "11kW AC")],
+        },
+    },
+    "IOI": {
+        "name": "IOI City Mall",
+        "aliases": "ioi putrajaya serdang",
+        "city": "Putrajaya",
+        "coords": "2.970534,101.713893",
+        "kl_rank": 6,
+        "tag": "Largest Mall • 120kW Superchargers",
+        "levels": {
+            "P1": "Zone P1 - East Wing & Ice Rink",
+            "P2": "Zone P2 - West Wing & Symphony Walk",
+            "P3": "Zone P3 - District 21 & Atrium",
+        },
+        "level_coords": {
+            "P1": "",
+            "P2": "",
+            "P3": "",
+        },
+        "reg_count": 8,
+        "reg_fee": 5.00,
+        "ev_fee": 10.00,
+        "ev": {
+            "P1": [("IOI-P1-EV01", "120kW DC"), ("IOI-P1-EV02", "120kW DC"), ("IOI-P1-EV03", "60kW DC")],
+            "P2": [("IOI-P2-EV01", "60kW DC"), ("IOI-P2-EV02", "22kW AC")],
+            "P3": [("IOI-P3-EV01", "22kW AC"), ("IOI-P3-EV02", "11kW AC")],
         },
     },
 }
@@ -129,6 +232,7 @@ def load_db_into_bays():
 load_db_into_bays()
 security_alerts: list[dict] = []
 sim_override: dict[str, float] = {}
+background_tasks: set[asyncio.Task] = set()
 
 class SensorReading(BaseModel):
     bay_id: str
@@ -154,8 +258,8 @@ def clear_reservation_data(bid: str, b: dict):
 async def send_phone_alert(title: str, message: str):
     try:
         url = f"https://ntfy.sh/{NTFY_TOPIC}"
-        async with httpx.AsyncClient() as client:
-            await client.post(
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.post(
                 url,
                 content=message.encode("utf-8"),
                 headers={
@@ -164,6 +268,7 @@ async def send_phone_alert(title: str, message: str):
                     "Tags": "rotating_light,car",
                 },
             )
+            resp.raise_for_status()
     except Exception as e:
         print("Push notification failed:", e)
 
@@ -181,7 +286,9 @@ def trigger_security_alert(bay_id: str, expected_plate: str):
         "time": time.strftime("%I:%M:%S %p"),
         "msg": msg
     })
-    asyncio.create_task(send_phone_alert(f"Intruder @ {mall_name} ({bay_id})", msg))
+    task = asyncio.create_task(send_phone_alert(f"Intruder @ {mall_name} ({bay_id})", msg))
+    background_tasks.add(task)
+    task.add_done_callback(background_tasks.discard)
 
 def get_snapshot():
     now = time.time()
@@ -190,7 +297,6 @@ def get_snapshot():
         if b["status"] == "RESERVED" and b["reserved_until"] and now >= b["reserved_until"]:
             b["status"] = "AVAILABLE"
             clear_reservation_data(bid, b)
-
         st = "OFFLINE" if (now - b["last_seen"]) > OFFLINE_TIMEOUT else b["status"]
         out[bid] = {
             "mall": b["mall"], "level": b["level"], "is_ev": b["is_ev"], "power": b["power"],
@@ -206,9 +312,13 @@ def get_full_state():
     malls_meta = {
         mid: {
             "name": cfg["name"],
+            "aliases": cfg.get("aliases", ""),
             "city": cfg["city"],
+            "coords": cfg.get("coords", ""),
+            "kl_rank": cfg.get("kl_rank", 99),
             "tag": cfg["tag"],
             "levels": cfg["levels"],
+            "level_coords": cfg.get("level_coords", {}),
             "reg_fee": cfg["reg_fee"],
             "ev_fee": cfg["ev_fee"],
         }
@@ -223,7 +333,6 @@ async def process_reading(bay_id: str, distance_cm: float):
     now = time.time()
     bay["last_seen"] = now
     car_present = distance_cm < 120
-
     if bay["status"] in ("RESERVED", "ALERT"):
         target = "PRESENT" if car_present else "EMPTY"
         if bay["pending_status"] != target:
@@ -247,7 +356,6 @@ async def process_reading(bay_id: str, distance_cm: float):
                     bay["status"] = "RESERVED"
                     save_bay_db(bay_id, bay)
         return bay["status"]
-
     detected = "OCCUPIED" if car_present else "AVAILABLE"
     if detected == bay["status"]:
         bay["pending_status"] = None
@@ -263,6 +371,15 @@ async def process_reading(bay_id: str, distance_cm: float):
             if detected == "AVAILABLE":
                 clear_reservation_data(bay_id, bay)
     return bay["status"]
+
+@app.get("/state")
+async def get_state():
+    return get_full_state()
+
+@app.post("/sensor")
+async def sensor_update(reading: SensorReading):
+    status = await process_reading(reading.bay_id, reading.distance_cm)
+    return {"ok": True, "bay_id": reading.bay_id, "status": status}
 
 @app.post("/reserve/{bay_id}")
 async def reserve_bay(bay_id: str, req: ReserveRequest):
@@ -323,7 +440,7 @@ async def built_in_simulator():
     target = {bid: (60.0 if random.random() < 0.30 else 220.0) for bid in bay_ids}
     while True:
         await asyncio.sleep(1.0)
-        for chosen in random.sample(bay_ids, 3):
+        for chosen in random.sample(bay_ids, 4):
             if chosen not in sim_override and bays[chosen]["status"] in ("AVAILABLE", "OCCUPIED"):
                 if random.random() < 0.35:
                     target[chosen] = 60.0 if target[chosen] > 120 else 220.0
@@ -338,7 +455,9 @@ async def built_in_simulator():
 
 @app.on_event("startup")
 async def start_sim():
-    asyncio.create_task(built_in_simulator())
+    task = asyncio.create_task(built_in_simulator())
+    background_tasks.add(task)
+    task.add_done_callback(background_tasks.discard)
 
 JS_APP = """
 const CSS = `
@@ -346,7 +465,17 @@ const CSS = `
 body { font-family: -apple-system, sans-serif; background: #111827; color: #fff; margin: 0; padding: 18px 18px 95px; }
 .wrap { max-width: 780px; margin: 0 auto; }
 h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
-.sub { text-align: center; color: #9ca3af; margin: 0 0 18px; font-size: 14px; }
+.sub { text-align: center; color: #9ca3af; margin: 0 0 12px; font-size: 14px; }
+.search-wrap { position: relative; margin-bottom: 10px; }
+.search-box { width: 100%; padding: 14px 44px 14px 16px; border-radius: 14px; border: 2px solid #374151; background: #1f2937; color: #fff; font-size: 15px; outline: none; transition: 0.15s; }
+.search-box:focus { border-color: #8b5cf6; background: #111827; }
+.clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: #374151; color: #fff; border: none; border-radius: 999px; width: 26px; height: 26px; font-weight: bold; cursor: pointer; font-size: 13px; }
+.sort-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.sort-label { color: #9ca3af; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-right: 2px; }
+.sort-btn { background: #1f2937; color: #e5e7eb; border: 1.5px solid #374151; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+.sort-btn:hover { border-color: #8b5cf6; }
+.sort-btn.active { background: #6d28d9; border-color: #a78bfa; color: #fff; }
+.sort-status { color: #fbbf24; font-size: 12px; margin: 0 0 10px; }
 .sec-alert { background: #7f1d1d; border: 2px solid #f87171; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sec-title { font-weight: 800; color: #fecaca; font-size: 13px; text-transform: uppercase; margin: 0 0 4px; }
 .sec-msg { font-size: 14px; margin: 0; color: #fff; }
@@ -354,23 +483,31 @@ h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
 .pin { background: #4c1d95; border: 2px solid #a78bfa; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pin-tag { background: #111827; color: #facc15; padding: 3px 8px; border-radius: 6px; font-family: monospace; font-weight: bold; font-size: 13px; }
 .pay-badge { background: rgba(255,255,255,0.12); color: #e9d5ff; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-left: 6px; }
-.gate-ok { color: #34d399; font-weight: bold; font-size: 12px; }
-.gate-wait { color: #fbbf24; font-weight: bold; font-size: 12px; }
-.pin-btn { background: #ef4444; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-weight: bold; cursor: pointer; }
+.gate-ok { color: #34d399; font-weight: bold; font-size: 12px; margin-top: 2px; }
+.gate-wait { color: #fbbf24; font-weight: bold; font-size: 12px; margin-top: 2px; }
+.pin-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pin-btn { background: #ef4444; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
+.nav-btn { background: #1d4ed8; color: #fff; border: 1px solid #60a5fa; border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; transition: 0.15s; }
+.nav-btn:hover { background: #2563eb; }
+.pin-actions .nav-btn, .top-bar .nav-btn { margin-top: 0; padding: 8px 12px; border-radius: 10px; }
 .list { display: flex; flex-direction: column; gap: 14px; }
 .card { background: #1f2937; border: 2px solid #374151; border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; transition: 0.15s; }
-.card:hover { border-color: #6366f1; }
+.card:hover { border-color: #8b5cf6; }
 .lname { font-size: 20px; font-weight: bold; margin: 0; }
 .ldesc { color: #9ca3af; font-size: 13px; margin: 4px 0 0; }
 .mtag { display: inline-block; background: #111827; color: #93c5fd; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 6px; font-weight: 600; }
+.dist-tag { display: inline-block; background: #064e3b; color: #6ee7b7; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 6px; margin-left: 6px; font-weight: 700; }
 .badges { display: flex; gap: 14px; flex-shrink: 0; }
 .badge { text-align: right; min-width: 72px; margin: 0; }
 .bnum { font-size: 21px; font-weight: bold; color: #10b981; }
 .bnum.ev { color: #facc15; }
 .bnum.full { color: #ef4444; }
 .blabel { font-size: 11px; color: #9ca3af; text-transform: uppercase; }
+.empty-msg { text-align: center; color: #9ca3af; padding: 28px; background: #1f2937; border-radius: 16px; }
 .hidden { display: none !important; }
 .back { background: #374151; color: #fff; border: none; border-radius: 12px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 14px; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.top-bar .back { margin: 0; }
 .dhead { text-align: center; margin-bottom: 16px; }
 .dtitle { font-size: 22px; font-weight: bold; margin: 0; }
 .dstats { color: #9ca3af; font-size: 15px; margin: 6px 0 0; }
@@ -393,6 +530,9 @@ h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
 .OFFLINE { background: #374151; border: 2px solid #6b7280; color: #9ca3af; }
 .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
 .modal { background: #1f2937; border: 2px solid #4b5563; border-radius: 18px; padding: 22px; max-width: 420px; width: 100%; text-align: center; max-height: 92vh; overflow-y: auto; }
+.map-choices { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.map-choice-btn { background: #111827; border: 2px solid #374151; color: #fff; border-radius: 12px; padding: 13px 14px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.map-choice-btn:hover { border-color: #60a5fa; background: #1e3a8a; }
 .m-price { font-size: 26px; font-weight: bold; color: #facc15; margin: 6px 0 12px; }
 .plate-input { width: 100%; padding: 11px; border-radius: 10px; border: 2px solid #6d28d9; background: #111827; color: #fff; font-size: 17px; font-weight: bold; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
 .pay-label { text-align: left; font-size: 12px; text-transform: uppercase; color: #9ca3af; font-weight: 700; margin: 0 0 8px; }
@@ -439,27 +579,200 @@ function el(tag, attrs, children) {
     }
     return node;
 }
+function parseCoords(str) {
+    if (!str) return null;
+    const parts = str.split(",").map(Number);
+    if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return null;
+    return { lat: parts[0], lng: parts[1] };
+}
+function mapAppLabel(appId) {
+    if (appId === "waze") return "Waze";
+    if (appId === "apple") return "Apple Maps";
+    return "Google Maps";
+}
+function buildMapUrl(appId, coords, fallbackQuery) {
+    const cleanCoords = (coords || "").trim();
+    const parsed = parseCoords(cleanCoords);
+    const queryDest = encodeURIComponent(fallbackQuery || cleanCoords);
+    if (appId === "waze") {
+        if (parsed) {
+            return "https://waze.com/ul?ll=" + parsed.lat + "," + parsed.lng + "&navigate=yes";
+        }
+        return "https://waze.com/ul?q=" + queryDest + "&navigate=yes";
+    }
+    if (appId === "apple") {
+        const dest = cleanCoords ? encodeURIComponent(cleanCoords) : queryDest;
+        return "https://maps.apple.com/?daddr=" + dest + "&dirflg=d";
+    }
+    const dest = cleanCoords ? encodeURIComponent(cleanCoords) : queryDest;
+    return "https://www.google.com/maps/dir/?api=1&destination=" + dest + "&travelmode=driving";
+}
+function openMaps(appId, coords, fallbackQuery) {
+    const url = buildMapUrl(appId, coords, fallbackQuery);
+    window.open(url, "_blank");
+}
+let pendingMapTarget = null;
+const mapModalTitle = el("h2", { text: "Choose Navigation App", style: "margin:0 0 4px" });
+const mapModalDesc = el("p", { text: "Pick which app to open for directions.", style: "color:#9ca3af;margin:0;font-size:13px" });
+function makeMapChoice(appId, subtitle) {
+    return el("button", {
+        class: "map-choice-btn",
+        onclick: () => {
+            if (pendingMapTarget) {
+                openMaps(appId, pendingMapTarget.coords, pendingMapTarget.fallbackQuery);
+            }
+            closeMapModal();
+        }
+    }, [
+        el("span", { text: mapAppLabel(appId) }),
+        el("span", { style: "color:#93c5fd;font-size:12px", text: subtitle })
+    ]);
+}
+const mapModalBg = el("div", { id: "map-modal", class: "modal-bg hidden" }, [
+    el("div", { class: "modal" }, [
+        mapModalTitle,
+        mapModalDesc,
+        el("div", { class: "map-choices" }, [
+            makeMapChoice("google", "Directions & Traffic"),
+            makeMapChoice("waze", "Live Crowdsourced Alerts"),
+            makeMapChoice("apple", "iOS / macOS Native")
+        ]),
+        el("div", { class: "m-btns" }, [
+            el("button", { class: "btn-no", text: "Close", onclick: () => closeMapModal() })
+        ])
+    ])
+]);
+function openMapPicker(coords, fallbackQuery, label, event) {
+    if (event) event.stopPropagation();
+    pendingMapTarget = { coords, fallbackQuery };
+    mapModalTitle.textContent = "Navigate to " + (label || "Destination");
+    mapModalBg.classList.remove("hidden");
+}
+function closeMapModal() {
+    pendingMapTarget = null;
+    mapModalBg.classList.add("hidden");
+}
+function makeNavBtn(text, coords, fallbackQuery, pickerLabel) {
+    return el("button", {
+        class: "nav-btn",
+        text: text,
+        onclick: (e) => openMapPicker(coords, fallbackQuery, pickerLabel, e)
+    });
+}
+function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
 const alertBox = el("div", { id: "alert-box" });
 const pinBox = el("div", { id: "pin-box" });
-// View 1: Mall Selection
+let searchQuery = "";
+let sortMode = "kl"; // "kl" | "nearest" | "alpha"
+let userCoords = null;
+const sortStatus = el("p", { class: "sort-status hidden", text: "" });
+function updateSortButtons() {
+    sortKlBtn.classList.toggle("active", sortMode === "kl");
+    sortNearBtn.classList.toggle("active", sortMode === "nearest");
+    sortAlphaBtn.classList.toggle("active", sortMode === "alpha");
+}
+function setSortMode(mode) {
+    sortMode = mode;
+    sortStatus.classList.add("hidden");
+    updateSortButtons();
+    if (mode === "nearest") {
+        if (!navigator.geolocation) {
+            sortStatus.textContent = "Location not supported by this browser. Showing KL Outwards order.";
+            sortStatus.classList.remove("hidden");
+            sortMode = "kl";
+            updateSortButtons();
+            render();
+            return;
+        }
+        sortStatus.textContent = "Finding your location...";
+        sortStatus.classList.remove("hidden");
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                sortStatus.classList.add("hidden");
+                render();
+            },
+            () => {
+                sortStatus.textContent = "Location permission denied. Showing KL Outwards order.";
+                sortStatus.classList.remove("hidden");
+                sortMode = "kl";
+                updateSortButtons();
+                render();
+            },
+            { enableHighAccuracy: true, timeout: 8000 }
+        );
+        return;
+    }
+    render();
+}
+const sortKlBtn = el("button", { class: "sort-btn active", text: "KL Outwards", onclick: () => setSortMode("kl") });
+const sortNearBtn = el("button", { class: "sort-btn", text: "Nearest to Me", onclick: () => setSortMode("nearest") });
+const sortAlphaBtn = el("button", { class: "sort-btn", text: "A–Z", onclick: () => setSortMode("alpha") });
+const sortBar = el("div", { class: "sort-bar" }, [
+    el("span", { class: "sort-label", text: "Sort by:" }),
+    sortKlBtn,
+    sortNearBtn,
+    sortAlphaBtn
+]);
+const searchInput = el("input", {
+    id: "mall-search",
+    class: "search-box",
+    placeholder: "Search mall (e.g. OU, Sunway, Pavilion, MV, IOI)...",
+    oninput: (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !searchQuery);
+        render();
+    },
+    onkeydown: (e) => {
+        if (e.key === "Enter") {
+            const matches = getFilteredMalls();
+            if (matches.length > 0) openMall(matches[0][0]);
+        }
+    }
+});
+const clearSearchBtn = el("button", {
+    class: "clear-btn hidden",
+    text: "×",
+    onclick: () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        render();
+        searchInput.focus();
+    }
+});
 const mallList = el("div", { id: "mall-list", class: "list" });
 const mallView = el("div", { id: "mall-view" }, [
     el("h1", { text: "Mall Smart Parking" }),
-    el("p", { class: "sub", text: "Select a Shopping Mall to View Live Bays & EV Chargers" }),
+    el("p", { class: "sub", text: "Search or tap a mall to view live bays & EV chargers" }),
+    el("div", { class: "search-wrap" }, [searchInput, clearSearchBtn]),
+    sortBar,
+    sortStatus,
     mallList
 ]);
-// View 2: Levels inside selected Mall
 const mallHeaderTitle = el("h1", { text: "Mall Name" });
 const mallHeaderSub = el("p", { class: "sub", text: "Select a parking zone or level" });
+const mallNavSlot = el("div");
 const levelList = el("div", { id: "level-list", class: "list" });
 const levelView = el("div", { id: "level-view", class: "hidden" }, [
-    el("button", { class: "back", text: "← Back to All Malls", onclick: () => goMalls() }),
+    el("div", { class: "top-bar" }, [
+        el("button", { class: "back", text: "← Back to All Malls", onclick: () => goMalls() }),
+        mallNavSlot
+    ]),
     mallHeaderTitle,
     mallHeaderSub,
     levelList
 ]);
-// View 3: Bays inside selected Level
 const detailTitle = el("p", { id: "detail-title", class: "dtitle", text: "Level" });
+const levelNavSlot = el("div");
 const regFreeSpan = el("span", { id: "detail-reg-free", class: "rnum", text: "-" });
 const evFreeSpan = el("span", { id: "detail-ev-free", class: "enum", text: "-" });
 const evTitle = el("p", { class: "stitle ev", text: "EV Charging Bays" });
@@ -467,7 +780,10 @@ const regTitle = el("p", { class: "stitle", text: "Standard Parking Bays" });
 const evGrid = el("div", { id: "ev-grid", class: "grid" });
 const regGrid = el("div", { id: "reg-grid", class: "grid" });
 const detailView = el("div", { id: "detail-view", class: "hidden" }, [
-    el("button", { class: "back", text: "← Back to Mall Levels", onclick: () => goLevels() }),
+    el("div", { class: "top-bar" }, [
+        el("button", { class: "back", text: "← Back to Mall Levels", onclick: () => goLevels() }),
+        levelNavSlot
+    ]),
     el("div", { class: "dhead" }, [
         detailTitle,
         el("p", { class: "dstats" }, ["Standard: ", regFreeSpan, "  |  EV: ", evFreeSpan])
@@ -477,7 +793,6 @@ const detailView = el("div", { id: "detail-view", class: "hidden" }, [
     regTitle,
     regGrid
 ]);
-// Checkout Modal
 const mTitle = el("h2", { id: "m-title", text: "Reserve Bay", style: "margin:0 0 4px" });
 const mDesc = el("p", { id: "m-desc", style: "color:#9ca3af;margin:0;font-size:13px" });
 const mPrice = el("p", { id: "m-price", class: "m-price", text: "RM 5.00" });
@@ -527,9 +842,8 @@ const modalBg = el("div", { id: "modal", class: "modal-bg hidden" }, [
         ])
     ])
 ]);
-// Hardware Simulator Dock
 const simPlate = el("input", { id: "sim-plate", placeholder: "Plate (VAB1234)" });
-const simBay = el("input", { id: "sim-bay", placeholder: "Bay (IOI-P1-A01)" });
+const simBay = el("input", { id: "sim-bay", placeholder: "Bay (1UT-B1-A01)" });
 const simBar = el("div", { class: "sim-bar" }, [
     el("span", { style: "color:#94a3b8;font-weight:bold", text: "Hardware Test:" }),
     simPlate,
@@ -540,11 +854,43 @@ const simBar = el("div", { class: "sim-bar" }, [
 ]);
 document.body.appendChild(el("div", { class: "wrap" }, [alertBox, pinBox, mallView, levelView, detailView]));
 document.body.appendChild(modalBg);
+document.body.appendChild(mapModalBg);
 document.body.appendChild(simBar);
 let latestData = { malls: {}, bays: {}, alerts: [] };
 let selectedMall = null;
 let selectedLevel = null;
 let pendingBay = null;
+function getMallDistanceKm(mcfg) {
+    if (!userCoords) return null;
+    const c = parseCoords(mcfg.coords);
+    if (!c) return null;
+    return haversineKm(userCoords.lat, userCoords.lng, c.lat, c.lng);
+}
+function getFilteredMalls() {
+    const q = searchQuery.trim().toLowerCase();
+    let entries = Object.entries(latestData.malls || {});
+    if (q) {
+        entries = entries.filter(([mid, mcfg]) =>
+            mid.toLowerCase().includes(q) ||
+            mcfg.name.toLowerCase().includes(q) ||
+            (mcfg.aliases || "").toLowerCase().includes(q) ||
+            mcfg.city.toLowerCase().includes(q) ||
+            mcfg.tag.toLowerCase().includes(q)
+        );
+    }
+    if (sortMode === "alpha") {
+        entries.sort((a, b) => a[1].name.localeCompare(b[1].name));
+    } else if (sortMode === "nearest" && userCoords) {
+        entries.sort((a, b) => {
+            const da = getMallDistanceKm(a[1]);
+            const db = getMallDistanceKm(b[1]);
+            return (da === null ? 99999 : da) - (db === null ? 99999 : db);
+        });
+    } else {
+        entries.sort((a, b) => (a[1].kl_rank || 99) - (b[1].kl_rank || 99));
+    }
+    return entries;
+}
 function applyState(data) {
     if (data && data.malls && data.bays) {
         latestData = data;
@@ -630,7 +976,7 @@ async function confirmBook() {
     simBay.value = bookedId;
     closeModal();
 }
-async function cancelBook(id) {
+async function cancelReservation(id) {
     await postAndRefresh("/cancel/" + id);
 }
 async function dismissAlert(id) {
@@ -638,193 +984,187 @@ async function dismissAlert(id) {
 }
 async function simGate() {
     const plate = simPlate.value.trim();
-    if (!plate) return alert("Enter a plate number to scan at the gate.");
-    await postAndRefresh("/gate/entry", { plate });
+    if (plate) await postAndRefresh("/gate/entry", { plate });
 }
 async function simPark() {
-    const bay = simBay.value.trim().toUpperCase();
-    if (!bay) return alert("Enter a Bay ID (e.g. IOI-P1-A01).");
-    await postAndRefresh("/sim/park/" + bay);
-    setTimeout(refreshNow, 3200);
+    const bid = simBay.value.trim().toUpperCase();
+    if (bid) await postAndRefresh("/sim/park/" + bid);
 }
 async function simLeave() {
-    const bay = simBay.value.trim().toUpperCase();
-    if (!bay) return alert("Enter a Bay ID (e.g. IOI-P1-A01).");
-    await postAndRefresh("/sim/leave/" + bay);
-    setTimeout(refreshNow, 3200);
+    const bid = simBay.value.trim().toUpperCase();
+    if (bid) await postAndRefresh("/sim/leave/" + bid);
 }
-function fmtTime(s) {
-    const m = Math.floor(s / 60);
-    const sec = s % 60;
-    return m + "m " + (sec < 10 ? "0" : "") + sec + "s";
+function fmtTime(secs) {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return m + ":" + String(s).padStart(2, "0");
 }
-function makeBay(id, info) {
-    const shortId = id.replace(info.mall + "-", "");
-    const kids = [el("p", { class: "bid", text: shortId })];
-    if (info.is_ev) kids.push(el("p", { class: "bpwr", text: "EV " + info.power }));
-    if (info.reserved_plate) kids.push(el("div", { class: "bplate", text: info.reserved_plate }));
-    kids.push(el("p", { class: "bstat", text: info.status === "ALERT" ? "UNAUTHORIZED" : info.status }));
-    let clickHandler = null;
-    if (info.status === "AVAILABLE") {
-        clickHandler = () => openBookModal(id, info);
-        kids.push(el("p", { class: "bhint", text: "Tap to book (RM " + info.fee_rm.toFixed(2) + ")" }));
-    } else if (info.status === "RESERVED") {
-        const gateTxt = info.gate_verified ? "Gate Cleared" : "Awaiting Gate";
-        kids.push(el("p", { class: "bhint", text: gateTxt + " • " + fmtTime(info.secs_left) }));
-    } else if (info.status === "OCCUPIED" && info.reserved_plate) {
-        kids.push(el("p", { class: "bhint", text: "Verified Parked" }));
-    } else if (info.status === "ALERT") {
-        kids.push(el("p", { class: "bhint", text: "Security Flagged!" }));
-    }
-    return el("div", { class: "bay " + info.status + (info.is_ev ? " ev-bay" : ""), onclick: clickHandler }, kids);
+function fmtAvail(avail, total) {
+    return avail === 0 ? "FULL" : (avail + "/" + total);
 }
 function render() {
-    const { malls, bays, alerts } = latestData;
-    if (!malls || !bays) return;
+    // 1. Security Alerts
     alertBox.innerHTML = "";
-    for (const a of (alerts || [])) {
+    for (const a of (latestData.alerts || [])) {
         alertBox.appendChild(el("div", { class: "sec-alert" }, [
             el("div", {}, [
-                el("p", { class: "sec-title", text: "SECURITY ALERT • " + a.time }),
-                el("p", { class: "sec-msg", text: a.msg })
+                el("p", { class: "sec-title", text: "Security Intrusion Alert" }),
+                el("p", { class: "sec-msg", text: a.msg + " (" + a.time + ")" })
             ]),
-            el("button", { class: "sec-btn", text: "Acknowledge", onclick: () => dismissAlert(a.id) })
+            el("button", { class: "sec-btn", text: "Dismiss", onclick: () => dismissAlert(a.id) })
         ]));
     }
+    // 2. Active Reservations Banner
     pinBox.innerHTML = "";
-    const activeBays = Object.entries(bays).filter(([, b]) => b.reserved_plate);
-    for (const [rid, rinfo] of activeBays) {
-        const mName = (malls[rinfo.mall] || {}).name || rinfo.mall;
-        const leftKids = [
-            el("span", { class: "pin-tag", text: rinfo.reserved_plate }),
-            "  " + mName + " (" + rid + ")"
-        ];
-        if (rinfo.payment_method) {
-            leftKids.push(el("span", { class: "pay-badge", text: "Paid: " + rinfo.payment_method }));
+    for (const [bid, b] of Object.entries(latestData.bays || {})) {
+        if (b.status === "RESERVED" || b.status === "ALERT") {
+            const mallObj = latestData.malls[b.mall] || {};
+            const mallName = mallObj.name || b.mall;
+            const entranceCoords = (mallObj.level_coords || {})[b.level] || mallObj.coords;
+            const entranceDesc = (mallObj.levels || {})[b.level] || b.level;
+            pinBox.appendChild(el("div", { class: "pin" }, [
+                el("div", {}, [
+                    el("span", { class: "pin-tag", text: bid }),
+                    el("span", { class: "pay-badge", text: b.payment_method || "Paid" }),
+                    el("div", { style: "margin-top:6px;font-size:13px" }, [
+                        mallName + " • Plate: ",
+                        el("strong", { text: b.reserved_plate || "-" }),
+                        b.status === "RESERVED" ? (" • " + fmtTime(b.secs_left) + " left") : " • UNAUTHORIZED CAR"
+                    ]),
+                    el("div", {
+                        class: b.gate_verified ? "gate-ok" : "gate-wait",
+                        text: b.gate_verified ? "✓ ANPR Gate Verified" : "⏳ Waiting for ANPR Gate Scan"
+                    })
+                ]),
+                el("div", { class: "pin-actions" }, [
+                    makeNavBtn(
+                        "🧭 Drive to " + b.level + " Entrance",
+                        entranceCoords,
+                        mallName + " " + entranceDesc + " parking entrance",
+                        mallName + " " + b.level + " Entrance"
+                    ),
+                    el("button", { class: "pin-btn", text: "Cancel", onclick: () => cancelReservation(bid) })
+                ])
+            ]));
         }
-        leftKids.push(el("br"));
-        if (rinfo.status === "OCCUPIED") {
-            leftKids.push(el("span", { class: "gate-ok", text: "PARKED & VERIFIED" }));
-        } else if (rinfo.status === "ALERT") {
-            leftKids.push(el("span", { class: "gate-wait", text: "BAY INTRUSION DETECTED" }));
-        } else if (rinfo.gate_verified) {
-            leftKids.push(el("span", { class: "gate-ok", text: "Passed Entry Gate (" + fmtTime(rinfo.secs_left) + ")" }));
-        } else {
-            leftKids.push(el("span", { class: "gate-wait", text: "Not at Gate Yet (" + fmtTime(rinfo.secs_left) + ")" }));
-        }
-        pinBox.appendChild(el("div", { class: "pin" }, [
-            el("div", {}, leftKids),
-            el("button", { class: "pin-btn", text: "End / Release", onclick: () => cancelBook(rid) })
-        ]));
     }
-    if (!selectedMall) {
-        mallList.innerHTML = "";
-        for (const [mid, mcfg] of Object.entries(malls)) {
-            const all = Object.entries(bays).filter(([, b]) => b.mall === mid);
-            const reg = all.filter(([, b]) => !b.is_ev);
-            const ev = all.filter(([, b]) => b.is_ev);
-            const rFree = reg.filter(([, b]) => b.status === "AVAILABLE").length;
-            const eFree = ev.filter(([, b]) => b.status === "AVAILABLE").length;
+    // 3. Mall List View
+    mallList.innerHTML = "";
+    const filtered = getFilteredMalls();
+    if (filtered.length === 0) {
+        mallList.appendChild(el("div", { class: "empty-msg", text: "No malls match your search." }));
+    } else {
+        for (const [mid, mcfg] of filtered) {
+            const mBays = Object.values(latestData.bays).filter(b => b.mall === mid);
+            const regAvail = mBays.filter(b => !b.is_ev && b.status === "AVAILABLE").length;
+            const regTotal = mBays.filter(b => !b.is_ev).length;
+            const evAvail = mBays.filter(b => b.is_ev && b.status === "AVAILABLE").length;
+            const evTotal = mBays.filter(b => b.is_ev).length;
+            const distKm = getMallDistanceKm(mcfg);
             mallList.appendChild(el("div", { class: "card", onclick: () => openMall(mid) }, [
                 el("div", {}, [
                     el("p", { class: "lname", text: mcfg.name }),
-                    el("p", { class: "ldesc", text: mcfg.city + " • " + Object.keys(mcfg.levels).length + " Parking Zones" }),
-                    el("span", { class: "mtag", text: mcfg.tag })
+                    el("p", { class: "ldesc", text: mcfg.city }),
+                    el("div", {}, [
+                        el("span", { class: "mtag", text: mcfg.tag }),
+                        distKm !== null ? el("span", { class: "dist-tag", text: distKm.toFixed(1) + " km away" }) : null
+                    ]),
+                    makeNavBtn("📍 Navigate", mcfg.coords, mcfg.name + " " + mcfg.city, mcfg.name)
                 ]),
                 el("div", { class: "badges" }, [
-                    el("p", { class: "badge" }, [
-                        el("span", { class: "bnum ev" + (eFree === 0 ? " full" : ""), text: "EV " + eFree + "/" + ev.length }),
-                        el("br"),
-                        el("span", { class: "blabel", text: "EV Ports" })
+                    el("div", { class: "badge" }, [
+                        el("div", { class: "bnum" + (regAvail === 0 ? " full" : ""), text: fmtAvail(regAvail, regTotal) }),
+                        el("div", { class: "blabel", text: "Standard Free" })
                     ]),
-                    el("p", { class: "badge" }, [
-                        el("span", { class: "bnum" + (rFree === 0 ? " full" : ""), text: rFree + "/" + reg.length }),
-                        el("br"),
-                        el("span", { class: "blabel", text: "Standard >" })
+                    el("div", { class: "badge" }, [
+                        el("div", { class: "bnum ev" + (evAvail === 0 ? " full" : ""), text: fmtAvail(evAvail, evTotal) }),
+                        el("div", { class: "blabel", text: "EV Free" })
                     ])
                 ])
             ]));
         }
-    } else if (!selectedLevel) {
-        const mcfg = malls[selectedMall];
+    }
+    // 4. Mall Levels / Wings View
+    if (selectedMall && latestData.malls[selectedMall]) {
+        const mcfg = latestData.malls[selectedMall];
         mallHeaderTitle.textContent = mcfg.name;
-        mallHeaderSub.textContent = mcfg.city + " • Tap a zone to view bays";
+        mallHeaderSub.textContent = mcfg.city + " • Standard RM" + mcfg.reg_fee.toFixed(2) + " | EV RM" + mcfg.ev_fee.toFixed(2);
+        mallNavSlot.innerHTML = "";
+        mallNavSlot.appendChild(makeNavBtn("📍 Navigate", mcfg.coords, mcfg.name + " " + mcfg.city, mcfg.name));
         levelList.innerHTML = "";
         for (const [lvl, desc] of Object.entries(mcfg.levels)) {
-            const all = Object.entries(bays).filter(([, b]) => b.mall === selectedMall && b.level === lvl);
-            const reg = all.filter(([, b]) => !b.is_ev);
-            const ev = all.filter(([, b]) => b.is_ev);
-            const rFree = reg.filter(([, b]) => b.status === "AVAILABLE").length;
-            const eFree = ev.filter(([, b]) => b.status === "AVAILABLE").length;
+            const lBays = Object.values(latestData.bays).filter(b => b.mall === selectedMall && b.level === lvl);
+            const regAvail = lBays.filter(b => !b.is_ev && b.status === "AVAILABLE").length;
+            const regTotal = lBays.filter(b => !b.is_ev).length;
+            const evAvail = lBays.filter(b => b.is_ev && b.status === "AVAILABLE").length;
+            const evTotal = lBays.filter(b => b.is_ev).length;
+            const lvlCoords = (mcfg.level_coords || {})[lvl] || mcfg.coords;
             levelList.appendChild(el("div", { class: "card", onclick: () => openLevel(lvl) }, [
                 el("div", {}, [
-                    el("p", { class: "lname", text: "Zone " + lvl }),
-                    el("p", { class: "ldesc", text: desc })
+                    el("p", { class: "lname", text: lvl }),
+                    el("p", { class: "ldesc", text: desc }),
+                    makeNavBtn("🧭 Navigate", lvlCoords, mcfg.name + " " + desc + " parking entrance", mcfg.name + " " + lvl)
                 ]),
                 el("div", { class: "badges" }, [
-                    el("p", { class: "badge" }, [
-                        el("span", { class: "bnum ev" + (eFree === 0 ? " full" : ""), text: "EV " + eFree + "/" + ev.length }),
-                        el("br"),
-                        el("span", { class: "blabel", text: "EV Ports" })
+                    el("div", { class: "badge" }, [
+                        el("div", { class: "bnum" + (regAvail === 0 ? " full" : ""), text: fmtAvail(regAvail, regTotal) }),
+                        el("div", { class: "blabel", text: "Standard Free" })
                     ]),
-                    el("p", { class: "badge" }, [
-                        el("span", { class: "bnum" + (rFree === 0 ? " full" : ""), text: rFree + "/" + reg.length }),
-                        el("br"),
-                        el("span", { class: "blabel", text: "Standard >" })
+                    el("div", { class: "badge" }, [
+                        el("div", { class: "bnum ev" + (evAvail === 0 ? " full" : ""), text: fmtAvail(evAvail, evTotal) }),
+                        el("div", { class: "blabel", text: "EV Free" })
                     ])
                 ])
             ]));
         }
-    } else {
-        const mcfg = malls[selectedMall];
-        detailTitle.textContent = mcfg.name + " • " + mcfg.levels[selectedLevel];
-        evTitle.textContent = "EV Charging Bays (RM " + mcfg.ev_fee.toFixed(2) + " Hold)";
-        regTitle.textContent = "Standard Parking Bays (RM " + mcfg.reg_fee.toFixed(2) + " Hold)";
-        const all = Object.entries(bays).filter(([, b]) => b.mall === selectedMall && b.level === selectedLevel);
-        const reg = all.filter(([, b]) => !b.is_ev);
-        const ev = all.filter(([, b]) => b.is_ev);
-        const rFree = reg.filter(([, b]) => b.status === "AVAILABLE").length;
-        const eFree = ev.filter(([, b]) => b.status === "AVAILABLE").length;
-        regFreeSpan.textContent = rFree + " / " + reg.length;
-        evFreeSpan.textContent = eFree + " / " + ev.length;
+    }
+    // 5. Bay Grid Detail View
+    if (selectedMall && selectedLevel) {
+        const mcfg = latestData.malls[selectedMall];
+        detailTitle.textContent = mcfg.name + " (" + selectedLevel + ")";
+        const lvlCoords = (mcfg.level_coords || {})[selectedLevel] || mcfg.coords;
+        const desc = (mcfg.levels || {})[selectedLevel] || selectedLevel;
+        levelNavSlot.innerHTML = "";
+        levelNavSlot.appendChild(makeNavBtn("🧭 Navigate", lvlCoords, mcfg.name + " " + desc + " parking entrance", mcfg.name + " " + selectedLevel));
+        const entries = Object.entries(latestData.bays).filter(([, b]) => b.mall === selectedMall && b.level === selectedLevel);
+        const evBays = entries.filter(([, b]) => b.is_ev);
+        const regBays = entries.filter(([, b]) => !b.is_ev);
+        const regAvail = regBays.filter(([, b]) => b.status === "AVAILABLE").length;
+        const evAvail = evBays.filter(([, b]) => b.status === "AVAILABLE").length;
+        regFreeSpan.textContent = fmtAvail(regAvail, regBays.length);
+        evFreeSpan.textContent = fmtAvail(evAvail, evBays.length);
+        evTitle.classList.toggle("hidden", evBays.length === 0);
         evGrid.innerHTML = "";
         regGrid.innerHTML = "";
-        for (const [id, info] of ev) evGrid.appendChild(makeBay(id, info));
-        for (const [id, info] of reg) regGrid.appendChild(makeBay(id, info));
+        const makeBayCard = ([bid, b]) => {
+            const cls = "bay " + b.status + (b.is_ev ? " ev-bay" : "");
+            return el("div", {
+                class: cls,
+                onclick: b.status === "AVAILABLE" ? () => openBookModal(bid, b) : null
+            }, [
+                el("p", { class: "bid", text: bid }),
+                b.power ? el("span", { class: "bpwr", text: b.power }) : null,
+                b.reserved_plate ? el("div", {}, [el("span", { class: "bplate", text: b.reserved_plate })]) : null,
+                el("p", { class: "bstat", text: b.status }),
+                el("p", {
+                    class: "bhint",
+                    text: b.status === "AVAILABLE" ? ("Tap to book • RM" + b.fee_rm.toFixed(2)) :
+                        b.status === "RESERVED" ? ("Hold: " + fmtTime(b.secs_left)) :
+                        b.status === "ALERT" ? "INTRUDER DETECTED" : ""
+                })
+            ]);
+        };
+        evBays.forEach(item => evGrid.appendChild(makeBayCard(item)));
+        regBays.forEach(item => regGrid.appendChild(makeBayCard(item)));
     }
 }
-setInterval(() => {
-    let changed = false;
-    for (const b of Object.values(latestData.bays || {})) {
-        if (b.status === "RESERVED" && b.secs_left > 0) {
-            b.secs_left -= 1;
-            changed = true;
-        }
-    }
-    if (changed) render();
-}, 1000);
-setInterval(refreshNow, 1500);
 refreshNow();
+setInterval(refreshNow, 1500);
 """
 
 @app.get("/", response_class=HTMLResponse)
-async def dashboard():
+async def index():
     return (
         "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>Mall Smart Parking</title></head><body><script>" + JS_APP + "</script></body></html>"
     )
-
-@app.get("/state")
-async def get_state():
-    return get_full_state()
-
-@app.get("/spots")
-async def get_spots():
-    return get_snapshot()
-
-@app.post("/sensor")
-async def ingest(reading: SensorReading):
-    confirmed = await process_reading(reading.bay_id, reading.distance_cm)
-    if confirmed == "unknown":
-        return {"error": "unknown bay"}
-    return {"bay_id": reading.bay_id, "confirmed": confirmed}

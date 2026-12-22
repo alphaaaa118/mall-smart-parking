@@ -1258,4 +1258,3 @@ async def index():
         "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>Mall Smart Parking</title></head><body><script>" + JS_APP + "</script></body></html>"
     )
-    )

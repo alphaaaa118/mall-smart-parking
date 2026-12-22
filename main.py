@@ -18,14 +18,37 @@ RESERVE_MINUTES = 30
 DB_PATH = "parking_multimall.db"
 
 # Ordered from central KL outwards via "kl_rank".
-# Put local photos in ./images/ (e.g., images/pavilion.jpg) if you want offline card backgrounds.
+# Put local photos in ./images/ (e.g., images/klcc.jpg) for offline card backgrounds.
 MALLS = {
+    "KLCC": {
+        "name": "Suria KLCC",
+        "aliases": "klcc suria petronas twin towers",
+        "city": "KLCC, Kuala Lumpur",
+        "coords": "3.1579,101.7123",
+        "kl_rank": 1,
+        "image": "/images/klcc.jpg",
+        "tag": "Iconic Twin Towers • Luxury & Park Access",
+        "levels": {
+            "P1": "Zone P1 - Ampang Mall & Isetan",
+            "P2": "Zone P2 - Ramlee Mall & Kinokuniya",
+            "B1": "Basement 1 - Aquaria & Tunnel",
+        },
+        "level_coords": {"P1": "", "P2": "", "B1": ""},
+        "reg_count": 8,
+        "reg_fee": 7.00,
+        "ev_fee": 12.00,
+        "ev": {
+            "P1": [("KLCC-P1-EV01", "120kW DC"), ("KLCC-P1-EV02", "60kW DC")],
+            "P2": [("KLCC-P2-EV01", "22kW AC"), ("KLCC-P2-EV02", "22kW AC")],
+            "B1": [("KLCC-B1-EV01", "60kW DC")],
+        },
+    },
     "PAV": {
         "name": "Pavilion KL",
         "aliases": "pav pavi pavilion bukit bintang kl",
         "city": "Bukit Bintang, Kuala Lumpur",
         "coords": "3.1492,101.7135",
-        "kl_rank": 1,
+        "kl_rank": 2,
         "image": "/images/pavilion.jpg",
         "tag": "Premier Luxury • Valet & DC Fast Charge",
         "levels": {
@@ -33,11 +56,7 @@ MALLS = {
             "B2": "Basement 2 - Connection & Food Republic",
             "B3": "Basement 3 - Parkson & Elite Wing",
         },
-        "level_coords": {
-            "B1": "",
-            "B2": "",
-            "B3": "",
-        },
+        "level_coords": {"B1": "", "B2": "", "B3": ""},
         "reg_count": 8,
         "reg_fee": 7.00,
         "ev_fee": 12.00,
@@ -47,12 +66,81 @@ MALLS = {
             "B3": [("PAV-B3-EV01", "22kW AC")],
         },
     },
+    "TRX": {
+        "name": "The Exchange TRX",
+        "aliases": "trx exchange tun razak apple store",
+        "city": "Tun Razak Exchange, Kuala Lumpur",
+        "coords": "3.1422,101.7186",
+        "kl_rank": 3,
+        "image": "/images/trx.jpg",
+        "tag": "New Flagship • Rooftop Park & MRT Hub",
+        "levels": {
+            "B1": "Basement 1 - Luxury & Dining Terrace",
+            "B2": "Basement 2 - Seibu & Market Lane",
+            "B3": "Basement 3 - Express & EV Zone",
+        },
+        "level_coords": {"B1": "", "B2": "", "B3": ""},
+        "reg_count": 8,
+        "reg_fee": 7.00,
+        "ev_fee": 12.00,
+        "ev": {
+            "B1": [("TRX-B1-EV01", "120kW DC"), ("TRX-B1-EV02", "60kW DC")],
+            "B2": [("TRX-B2-EV01", "60kW DC"), ("TRX-B2-EV02", "22kW AC")],
+            "B3": [("TRX-B3-EV01", "22kW AC")],
+        },
+    },
+    "BTS": {
+        "name": "Berjaya Times Square",
+        "aliases": "bts times square imbi bukit bintang theme park",
+        "city": "Bukit Bintang, Kuala Lumpur",
+        "coords": "3.1421,101.7105",
+        "kl_rank": 4,
+        "image": "/images/bts.jpg",
+        "tag": "Mega Complex • Indoor Theme Park",
+        "levels": {
+            "B1": "Basement 1 - East Wing & Monorail",
+            "B2": "Basement 2 - West Wing & HeroMarket",
+            "B3": "Basement 3 - Central Atrium",
+        },
+        "level_coords": {"B1": "", "B2": "", "B3": ""},
+        "reg_count": 8,
+        "reg_fee": 5.00,
+        "ev_fee": 9.00,
+        "ev": {
+            "B1": [("BTS-B1-EV01", "60kW DC"), ("BTS-B1-EV02", "22kW AC")],
+            "B2": [("BTS-B2-EV01", "22kW AC")],
+            "B3": [("BTS-B3-EV01", "11kW AC")],
+        },
+    },
+    "SVM": {
+        "name": "Sunway Velocity Mall",
+        "aliases": "svm velocity cheras peel maluri",
+        "city": "Cheras, Kuala Lumpur",
+        "coords": "3.1282,101.7248",
+        "kl_rank": 5,
+        "image": "/images/velocity.jpg",
+        "tag": "Cheras Lifestyle • Dining & MRT/LRT Link",
+        "levels": {
+            "B1": "Basement 1 - Main Atrium & AEON MaxValu",
+            "B2": "Basement 2 - Vanity Atrium & Nanjing Street",
+            "P3": "Podium 3 - TGV Cinema & Parkson",
+        },
+        "level_coords": {"B1": "", "B2": "", "P3": ""},
+        "reg_count": 8,
+        "reg_fee": 5.00,
+        "ev_fee": 9.00,
+        "ev": {
+            "B1": [("SVM-B1-EV01", "60kW DC"), ("SVM-B1-EV02", "22kW AC")],
+            "B2": [("SVM-B2-EV01", "22kW AC")],
+            "P3": [("SVM-P3-EV01", "11kW AC")],
+        },
+    },
     "MVM": {
         "name": "Mid Valley Megamall",
-        "aliases": "mv mvm megamall gardens",
-        "city": "Kuala Lumpur",
+        "aliases": "mv mvm megamall",
+        "city": "Mid Valley City, Kuala Lumpur",
         "coords": "3.1175,101.6727",
-        "kl_rank": 2,
+        "kl_rank": 6,
         "image": "/images/midvalley.jpg",
         "tag": "City Center • High-Demand Zones",
         "levels": {
@@ -60,11 +148,7 @@ MALLS = {
             "B2": "Basement 2 - Centre Court & Aeon",
             "P2": "Podium 2 - South Court & Gardens Link",
         },
-        "level_coords": {
-            "B1": "",
-            "B2": "",
-            "P2": "",
-        },
+        "level_coords": {"B1": "", "B2": "", "P2": ""},
         "reg_count": 9,
         "reg_fee": 6.00,
         "ev_fee": 9.00,
@@ -74,12 +158,58 @@ MALLS = {
             "P2": [("MVM-P2-EV01", "60kW DC")],
         },
     },
+    "TGM": {
+        "name": "The Gardens Mall",
+        "aliases": "gardens tgm mid valley luxury isetan",
+        "city": "Mid Valley City, Kuala Lumpur",
+        "coords": "3.1189,101.6759",
+        "kl_rank": 7,
+        "image": "/images/gardens.jpg",
+        "tag": "Upscale Sister Mall • Quiet Premium Bays",
+        "levels": {
+            "B1": "Basement 1 - North Zone & Isetan",
+            "B2": "Basement 2 - South Zone & Valet",
+            "P1": "Podium 1 - Premier Parking",
+        },
+        "level_coords": {"B1": "", "B2": "", "P1": ""},
+        "reg_count": 7,
+        "reg_fee": 7.00,
+        "ev_fee": 11.00,
+        "ev": {
+            "B1": [("TGM-B1-EV01", "60kW DC"), ("TGM-B1-EV02", "22kW AC")],
+            "B2": [("TGM-B2-EV01", "22kW AC")],
+            "P1": [("TGM-P1-EV01", "60kW DC")],
+        },
+    },
+    "PBJ": {
+        "name": "Pavilion Bukit Jalil",
+        "aliases": "pbj pavilion bukit jalil southern kl",
+        "city": "Bukit Jalil, Kuala Lumpur",
+        "coords": "3.0504,101.6709",
+        "kl_rank": 8,
+        "image": "/images/pbj.jpg",
+        "tag": "Southern KL Flagship • Wide Family Zones",
+        "levels": {
+            "B1": "Basement 1 - Pink Zone & Tsutaya",
+            "B2": "Basement 2 - Orange Zone & Food Court",
+            "B3": "Basement 3 - Blue Zone & Parkson",
+        },
+        "level_coords": {"B1": "", "B2": "", "B3": ""},
+        "reg_count": 9,
+        "reg_fee": 5.00,
+        "ev_fee": 10.00,
+        "ev": {
+            "B1": [("PBJ-B1-EV01", "120kW DC"), ("PBJ-B1-EV02", "60kW DC")],
+            "B2": [("PBJ-B2-EV01", "22kW AC"), ("PBJ-B2-EV02", "22kW AC")],
+            "B3": [("PBJ-B3-EV01", "11kW AC")],
+        },
+    },
     "1UT": {
         "name": "1 Utama Shopping Centre",
         "aliases": "ou 1u one utama bandar utama pj",
         "city": "Bandar Utama, Petaling Jaya",
         "coords": "3.151201,101.614540",
-        "kl_rank": 3,
+        "kl_rank": 9,
         "image": "/images/1utama.jpg",
         "tag": "New & Old Wing • Multi-Zone EV Hub",
         "levels": {
@@ -87,11 +217,7 @@ MALLS = {
             "B2": "Basement 2 - Old Wing & Jaya Grocer",
             "P2": "Podium 2 - Oval & Rooftop Park",
         },
-        "level_coords": {
-            "B1": "",
-            "B2": "",
-            "P2": "",
-        },
+        "level_coords": {"B1": "", "B2": "", "P2": ""},
         "reg_count": 10,
         "reg_fee": 5.00,
         "ev_fee": 9.00,
@@ -106,17 +232,14 @@ MALLS = {
         "aliases": "pdg paradigm kelana jaya pj",
         "city": "Petaling Jaya",
         "coords": "3.104963,101.595367",
-        "kl_rank": 4,
+        "kl_rank": 10,
         "image": "/images/paradigm.jpg",
         "tag": "LDP Highway • Fast AC/DC Hub",
         "levels": {
             "B1": "Basement 1 - Lotus's & Food Court",
             "B2": "Basement 2 - GSC Cinema & Escape",
         },
-        "level_coords": {
-            "B1": "",
-            "B2": "",
-        },
+        "level_coords": {"B1": "", "B2": ""},
         "reg_count": 6,
         "reg_fee": 4.00,
         "ev_fee": 8.00,
@@ -130,7 +253,7 @@ MALLS = {
         "aliases": "swp sunway pyramid subang lagoon",
         "city": "Bandar Sunway, Subang Jaya",
         "coords": "3.0725,101.6072",
-        "kl_rank": 5,
+        "kl_rank": 11,
         "image": "/images/sunway.jpg",
         "tag": "Theme Park & Hotel Link • 120kW DC",
         "levels": {
@@ -138,11 +261,7 @@ MALLS = {
             "B2": "Basement 2 - Orange Atrium & Lagoon",
             "CP3": "Covered P3 - Marrakesh & Sunway Resort",
         },
-        "level_coords": {
-            "B1": "",
-            "B2": "",
-            "CP3": "",
-        },
+        "level_coords": {"B1": "", "B2": "", "CP3": ""},
         "reg_count": 9,
         "reg_fee": 5.00,
         "ev_fee": 10.00,
@@ -157,7 +276,7 @@ MALLS = {
         "aliases": "ioi putrajaya serdang",
         "city": "Putrajaya",
         "coords": "2.970534,101.713893",
-        "kl_rank": 6,
+        "kl_rank": 12,
         "image": "/images/ioi.jpg",
         "tag": "Largest Mall • 120kW Superchargers",
         "levels": {
@@ -165,11 +284,7 @@ MALLS = {
             "P2": "Zone P2 - West Wing & Symphony Walk",
             "P3": "Zone P3 - District 21 & Atrium",
         },
-        "level_coords": {
-            "P1": "",
-            "P2": "",
-            "P3": "",
-        },
+        "level_coords": {"P1": "", "P2": "", "P3": ""},
         "reg_count": 8,
         "reg_fee": 5.00,
         "ev_fee": 10.00,
@@ -797,7 +912,7 @@ const sortBar = el("div", { class: "sort-bar" }, [
 const searchInput = el("input", {
     id: "mall-search",
     class: "search-box",
-    placeholder: "Search mall (e.g. OU, Sunway, Pavilion, MV, IOI)...",
+    placeholder: "Search mall (e.g. KLCC, TRX, OU, Sunway, Pavilion, MV, IOI)...",
     oninput: (e) => {
         searchQuery = e.target.value;
         clearSearchBtn.classList.toggle("hidden", !searchQuery);
@@ -824,7 +939,7 @@ const clearSearchBtn = el("button", {
 const mallList = el("div", { id: "mall-list", class: "list" });
 const mallView = el("div", { id: "mall-view" }, [
     el("div", { class: "header-row" }, [
-        el("h1", { text: "Save Your Parking Spot Now" }),
+        el("h1", { text: "Save Your Parking Spot Now!" }),
         themeBtn
     ]),
     el("p", { class: "sub", text: "Search or tap a mall to view live bays & EV chargers" }),
@@ -1256,5 +1371,5 @@ setInterval(refreshNow, 1500);
 async def index():
     return (
         "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"
-        "<title>Save Your Parking Spot Now</title></head><body><script>" + JS_APP + "</script></body></html>"
+        "<title>Save Your Parking Spot Now!</title></head><body><script>" + JS_APP + "</script></body></html>"
     )

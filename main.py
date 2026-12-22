@@ -620,20 +620,27 @@ body.light {
 * { box-sizing: border-box; }
 body { font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 18px 18px 95px; transition: background 0.2s, color 0.2s; }
 .wrap { max-width: 780px; margin: 0 auto; }
-.header-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.header-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; position: relative; }
 h1 { text-align: center; margin: 0 auto; font-size: 25px; flex: 1; }
-.theme-btn { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-.theme-btn:hover { border-color: #8b5cf6; }
-.sub { text-align: center; color: var(--muted); margin: 0 0 12px; font-size: 14px; }
-.search-wrap { position: relative; margin-bottom: 10px; }
-.search-box { width: 100%; padding: 14px 44px 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; outline: none; transition: 0.15s; }
+.menu-wrap { position: relative; flex-shrink: 0; }
+.menu-btn { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 12px; width: 42px; height: 42px; font-size: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.menu-btn:hover { border-color: #8b5cf6; }
+.menu-dropdown { position: absolute; right: 0; top: 50px; min-width: 190px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); z-index: 45; display: flex; flex-direction: column; gap: 4px; }
+.menu-item { width: 100%; background: transparent; color: var(--text); border: none; border-radius: 10px; padding: 11px 12px; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.menu-item:hover { background: var(--surface-2); }
+.sub { text-align: center; color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+.toolbar-row { display: flex; gap: 10px; align-items: stretch; margin-bottom: 12px; }
+.search-wrap { position: relative; flex: 1; }
+.search-box { width: 100%; padding: 13px 40px 13px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; outline: none; transition: 0.15s; }
 .search-box:focus { border-color: #8b5cf6; background: var(--surface-2); }
-.clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: var(--border); color: var(--text); border: none; border-radius: 999px; width: 26px; height: 26px; font-weight: bold; cursor: pointer; font-size: 13px; }
-.sort-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.sort-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-right: 2px; }
-.sort-btn { background: var(--chip-bg); color: var(--chip-text); border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s; }
-.sort-btn:hover { border-color: #8b5cf6; }
-.sort-btn.active { background: #6d28d9; border-color: #a78bfa; color: #fff; }
+.clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: var(--border); color: var(--text); border: none; border-radius: 999px; width: 24px; height: 24px; font-weight: bold; cursor: pointer; font-size: 13px; }
+.sort-wrap { position: relative; flex-shrink: 0; }
+.sort-trigger { height: 100%; background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 14px; padding: 0 15px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sort-trigger:hover, .sort-trigger.open { border-color: #8b5cf6; }
+.sort-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); z-index: 45; display: flex; flex-direction: column; gap: 4px; }
+.sort-option { width: 100%; background: transparent; color: var(--chip-text); border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.sort-option:hover { background: var(--surface-2); }
+.sort-option.active { background: #6d28d9; color: #fff; }
 .sort-status { color: #d97706; font-size: 12px; margin: 0 0 10px; }
 .sec-alert { background: #7f1d1d; border: 2px solid #f87171; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sec-title { font-weight: 800; color: #fecaca; font-size: 13px; text-transform: uppercase; margin: 0 0 4px; }
@@ -673,6 +680,13 @@ body:not(.light) .bnum.ev { color: #facc15; }
 .hidden { display: none !important; }
 .back { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.panel-card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.setting-row:last-child { border-bottom: none; }
+.toggle-btn { background: #6d28d9; color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.contact-form { display: flex; flex-direction: column; gap: 10px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-family: inherit; }
+.contact-form textarea { min-height: 110px; resize: vertical; }
 .mall-banner { position: relative; overflow: hidden; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; border: 2px solid var(--border); background: var(--surface); background-size: cover; background-position: center; }
 .mall-banner.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--scrim-mid) 0%, var(--scrim-start) 100%); z-index: 0; }
 .mall-banner.has-photo > * { position: relative; z-index: 1; }
@@ -750,15 +764,16 @@ function el(tag, attrs, children) {
     }
     return node;
 }
+
+// Theme state
 let themeMode = localStorage.getItem("theme_mode") || "dark"; // "dark" | "light"
-const themeBtn = el("button", {
-    class: "theme-btn",
-    text: themeMode === "light" ? "🌙 Dark Mode" : "☀️ Light Mode",
-    onclick: () => toggleTheme()
-});
+const themeStatusText = el("span", { style: "color:var(--muted);font-size:13px", text: "" });
+const themeToggleBtn = el("button", { class: "toggle-btn", text: "Switch", onclick: () => toggleTheme() });
 function applyTheme() {
     document.body.classList.toggle("light", themeMode === "light");
-    themeBtn.textContent = themeMode === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+    const isLight = themeMode === "light";
+    themeStatusText.textContent = isLight ? "Currently: Light Mode" : "Currently: Dark Mode";
+    themeToggleBtn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
 }
 function toggleTheme() {
     themeMode = themeMode === "light" ? "dark" : "light";
@@ -766,6 +781,33 @@ function toggleTheme() {
     applyTheme();
 }
 applyTheme();
+
+// Top-right menu (☰)
+let menuOpen = false;
+const menuBtn = el("button", {
+    class: "menu-btn",
+    "aria-label": "Open menu",
+    text: "☰",
+    onclick: (e) => {
+        e.stopPropagation();
+        menuOpen = !menuOpen;
+        sortMenuOpen = false;
+        syncDropdowns();
+    }
+});
+const menuDropdown = el("div", { class: "menu-dropdown hidden" }, [
+    el("button", {
+        class: "menu-item",
+        onclick: () => { menuOpen = false; syncDropdowns(); openPage("settings"); }
+    }, [el("span", { text: "⚙️ Settings" }), el("span", { style: "color:var(--muted)", text: "›" })]),
+    el("button", {
+        class: "menu-item",
+        onclick: () => { menuOpen = false; syncDropdowns(); openPage("contact"); }
+    }, [el("span", { text: "✉️ Contact Us" }), el("span", { style: "color:var(--muted)", text: "›" })])
+]);
+const menuWrap = el("div", { class: "menu-wrap" }, [menuBtn, menuDropdown]);
+
+// Map picker helpers
 function parseCoords(str) {
     if (!str) return null;
     const parts = str.split(",").map(Number);
@@ -782,9 +824,7 @@ function buildMapUrl(appId, coords, fallbackQuery) {
     const parsed = parseCoords(cleanCoords);
     const queryDest = encodeURIComponent(fallbackQuery || cleanCoords);
     if (appId === "waze") {
-        if (parsed) {
-            return "https://waze.com/ul?ll=" + parsed.lat + "," + parsed.lng + "&navigate=yes";
-        }
+        if (parsed) return "https://waze.com/ul?ll=" + parsed.lat + "," + parsed.lng + "&navigate=yes";
         return "https://waze.com/ul?q=" + queryDest + "&navigate=yes";
     }
     if (appId === "apple") {
@@ -795,8 +835,7 @@ function buildMapUrl(appId, coords, fallbackQuery) {
     return "https://www.google.com/maps/dir/?api=1&destination=" + dest + "&travelmode=driving";
 }
 function openMaps(appId, coords, fallbackQuery) {
-    const url = buildMapUrl(appId, coords, fallbackQuery);
-    window.open(url, "_blank");
+    window.open(buildMapUrl(appId, coords, fallbackQuery), "_blank");
 }
 let pendingMapTarget = null;
 const mapModalTitle = el("h2", { text: "Choose Navigation App", style: "margin:0 0 4px" });
@@ -805,9 +844,7 @@ function makeMapChoice(appId, subtitle) {
     return el("button", {
         class: "map-choice-btn",
         onclick: () => {
-            if (pendingMapTarget) {
-                openMaps(appId, pendingMapTarget.coords, pendingMapTarget.fallbackQuery);
-            }
+            if (pendingMapTarget) openMaps(appId, pendingMapTarget.coords, pendingMapTarget.fallbackQuery);
             closeMapModal();
         }
     }, [
@@ -855,27 +892,67 @@ function haversineKm(lat1, lon1, lat2, lon2) {
               Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
+
 const alertBox = el("div", { id: "alert-box" });
 const pinBox = el("div", { id: "pin-box" });
+
+// Search + collapsible Sort dropdown
 let searchQuery = "";
 let sortMode = "kl"; // "kl" | "nearest" | "alpha"
+let sortMenuOpen = false;
 let userCoords = null;
 const sortStatus = el("p", { class: "sort-status hidden", text: "" });
-function updateSortButtons() {
-    sortKlBtn.classList.toggle("active", sortMode === "kl");
-    sortNearBtn.classList.toggle("active", sortMode === "nearest");
-    sortAlphaBtn.classList.toggle("active", sortMode === "alpha");
+const sortTriggerLabel = el("span", { text: "Sort by: KL Outwards" });
+const sortTrigger = el("button", {
+    class: "sort-trigger",
+    onclick: (e) => {
+        e.stopPropagation();
+        sortMenuOpen = !sortMenuOpen;
+        menuOpen = false;
+        syncDropdowns();
+    }
+}, [sortTriggerLabel, el("span", { text: "▾" })]);
+
+function makeSortOption(mode, label) {
+    return el("button", {
+        class: "sort-option",
+        dataset_mode: mode,
+        text: label,
+        onclick: () => {
+            sortMenuOpen = false;
+            syncDropdowns();
+            setSortMode(mode);
+        }
+    });
+}
+const sortOptKl = makeSortOption("kl", "KL Outwards");
+const sortOptNear = makeSortOption("nearest", "Nearest to Me");
+const sortOptAlpha = makeSortOption("alpha", "Alphabetical (A–Z)");
+const sortMenu = el("div", { class: "sort-menu hidden" }, [sortOptKl, sortOptNear, sortOptAlpha]);
+const sortWrap = el("div", { class: "sort-wrap" }, [sortTrigger, sortMenu]);
+
+function syncDropdowns() {
+    menuDropdown.classList.toggle("hidden", !menuOpen);
+    sortMenu.classList.toggle("hidden", !sortMenuOpen);
+    sortTrigger.classList.toggle("open", sortMenuOpen);
+}
+function updateSortUI() {
+    const labelMap = { kl: "KL Outwards", nearest: "Nearest to Me", alpha: "A–Z" };
+    sortTriggerLabel.textContent = "Sort by: " + (labelMap[sortMode] || "KL Outwards");
+    sortOptKl.classList.toggle("active", sortMode === "kl");
+    sortOptNear.classList.toggle("active", sortMode === "nearest");
+    sortOptAlpha.classList.toggle("active", sortMode === "alpha");
 }
 function setSortMode(mode) {
     sortMode = mode;
     sortStatus.classList.add("hidden");
-    updateSortButtons();
+    updateSortUI();
     if (mode === "nearest") {
         if (!navigator.geolocation) {
             sortStatus.textContent = "Location not supported by this browser. Showing KL Outwards order.";
             sortStatus.classList.remove("hidden");
             sortMode = "kl";
-            updateSortButtons();
+            updateSortUI();
             render();
             return;
         }
@@ -891,7 +968,7 @@ function setSortMode(mode) {
                 sortStatus.textContent = "Location permission denied. Showing KL Outwards order.";
                 sortStatus.classList.remove("hidden");
                 sortMode = "kl";
-                updateSortButtons();
+                updateSortUI();
                 render();
             },
             { enableHighAccuracy: true, timeout: 8000 }
@@ -900,19 +977,12 @@ function setSortMode(mode) {
     }
     render();
 }
-const sortKlBtn = el("button", { class: "sort-btn active", text: "KL Outwards", onclick: () => setSortMode("kl") });
-const sortNearBtn = el("button", { class: "sort-btn", text: "Nearest to Me", onclick: () => setSortMode("nearest") });
-const sortAlphaBtn = el("button", { class: "sort-btn", text: "A–Z", onclick: () => setSortMode("alpha") });
-const sortBar = el("div", { class: "sort-bar" }, [
-    el("span", { class: "sort-label", text: "Sort by:" }),
-    sortKlBtn,
-    sortNearBtn,
-    sortAlphaBtn
-]);
+updateSortUI();
+
 const searchInput = el("input", {
     id: "mall-search",
     class: "search-box",
-    placeholder: "Search mall (e.g. KLCC, TRX, OU, Sunway, Pavilion, MV, IOI)...",
+    placeholder: "Search mall (e.g. KLCC, TRX, OU, Sunway, Pavilion)...",
     oninput: (e) => {
         searchQuery = e.target.value;
         clearSearchBtn.classList.toggle("hidden", !searchQuery);
@@ -940,14 +1010,79 @@ const mallList = el("div", { id: "mall-list", class: "list" });
 const mallView = el("div", { id: "mall-view" }, [
     el("div", { class: "header-row" }, [
         el("h1", { text: "Save Your Parking Spot Now!" }),
-        themeBtn
+        menuWrap
     ]),
     el("p", { class: "sub", text: "Search or tap a mall to view live bays & EV chargers" }),
-    el("div", { class: "search-wrap" }, [searchInput, clearSearchBtn]),
-    sortBar,
+    el("div", { class: "toolbar-row" }, [
+        el("div", { class: "search-wrap" }, [searchInput, clearSearchBtn]),
+        sortWrap
+    ]),
     sortStatus,
     mallList
 ]);
+
+// Settings page
+const settingsView = el("div", { id: "settings-view", class: "hidden" }, [
+    el("div", { class: "top-bar" }, [
+        el("button", { class: "back", text: "← Back to Parking", onclick: () => goMalls() }),
+        el("button", { class: "back", text: "Contact Us →", onclick: () => openPage("contact") })
+    ]),
+    el("div", { class: "panel-card" }, [
+        el("h2", { style: "margin:0", text: "Settings" }),
+        el("div", { class: "setting-row" }, [
+            el("div", {}, [
+                el("div", { style: "font-weight:700", text: "Appearance" }),
+                themeStatusText
+            ]),
+            themeToggleBtn
+        ]),
+        el("div", { class: "setting-row" }, [
+            el("div", {}, [
+                el("div", { style: "font-weight:700", text: "Reservation Hold Window" }),
+                el("div", { style: "color:var(--muted);font-size:13px", text: "30 minutes with ANPR gate verification" })
+            ]),
+            el("span", { style: "color:var(--muted);font-size:13px", text: "Fixed" })
+        ])
+    ])
+]);
+
+// Contact Us page
+const contactName = el("input", { placeholder: "Your Name" });
+const contactEmail = el("input", { placeholder: "Your Email", type: "email" });
+const contactMsg = el("textarea", { placeholder: "How can we help with your parking reservation or bay?" });
+const contactStatus = el("p", { style: "color:#10b981;font-size:13px;margin:0", text: "" });
+const contactView = el("div", { id: "contact-view", class: "hidden" }, [
+    el("div", { class: "top-bar" }, [
+        el("button", { class: "back", text: "← Back to Parking", onclick: () => goMalls() }),
+        el("button", { class: "back", text: "⚙️ Settings", onclick: () => openPage("settings") })
+    ]),
+    el("div", { class: "panel-card" }, [
+        el("h2", { style: "margin:0", text: "Contact Us" }),
+        el("p", { style: "color:var(--muted);margin:0;font-size:14px", text: "Support desk: support@parkguard.my • Klang Valley, Malaysia" }),
+        el("div", { class: "contact-form" }, [
+            contactName,
+            contactEmail,
+            contactMsg,
+            el("button", {
+                class: "btn-yes",
+                style: "padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer",
+                text: "Send Message",
+                onclick: () => {
+                    if (!contactMsg.value.trim()) {
+                        contactStatus.style.color = "#f87171";
+                        contactStatus.textContent = "Please enter a message first.";
+                        return;
+                    }
+                    contactStatus.style.color = "#10b981";
+                    contactStatus.textContent = "Message noted for support. We'll follow up shortly.";
+                    contactMsg.value = "";
+                }
+            }),
+            contactStatus
+        ])
+    ])
+]);
+
 const mallHeaderTitle = el("h1", { text: "Mall Name" });
 const mallHeaderSub = el("p", { class: "sub", text: "Select a parking zone or level" });
 const mallBanner = el("div", { class: "mall-banner" }, [mallHeaderTitle, mallHeaderSub]);
@@ -983,6 +1118,7 @@ const detailView = el("div", { id: "detail-view", class: "hidden" }, [
     regTitle,
     regGrid
 ]);
+
 const mTitle = el("h2", { id: "m-title", text: "Reserve Bay", style: "margin:0 0 4px" });
 const mDesc = el("p", { id: "m-desc", style: "color:var(--muted);margin:0;font-size:13px" });
 const mPrice = el("p", { id: "m-price", class: "m-price", text: "RM 5.00" });
@@ -1042,14 +1178,38 @@ const simBar = el("div", { class: "sim-bar" }, [
     el("button", { class: "warn", text: "2. Car Parks in Bay", onclick: () => simPark() }),
     el("button", { text: "Car Leaves", onclick: () => simLeave() })
 ]);
-document.body.appendChild(el("div", { class: "wrap" }, [alertBox, pinBox, mallView, levelView, detailView]));
+document.body.appendChild(el("div", { class: "wrap" }, [alertBox, pinBox, mallView, levelView, detailView, settingsView, contactView]));
 document.body.appendChild(modalBg);
 document.body.appendChild(mapModalBg);
 document.body.appendChild(simBar);
+document.addEventListener("click", () => {
+    if (menuOpen || sortMenuOpen) {
+        menuOpen = false;
+        sortMenuOpen = false;
+        syncDropdowns();
+    }
+});
+
 let latestData = { malls: {}, bays: {}, alerts: [] };
 let selectedMall = null;
 let selectedLevel = null;
 let pendingBay = null;
+
+function hideAllViews() {
+    mallView.classList.add("hidden");
+    levelView.classList.add("hidden");
+    detailView.classList.add("hidden");
+    settingsView.classList.add("hidden");
+    contactView.classList.add("hidden");
+}
+function openPage(page) {
+    selectedMall = null;
+    selectedLevel = null;
+    hideAllViews();
+    if (page === "settings") settingsView.classList.remove("hidden");
+    else if (page === "contact") contactView.classList.remove("hidden");
+    else mallView.classList.remove("hidden");
+}
 function getMallDistanceKm(mcfg) {
     if (!userCoords) return null;
     const c = parseCoords(mcfg.coords);
@@ -1107,28 +1267,23 @@ async function refreshNow() {
 function openMall(mid) {
     selectedMall = mid;
     selectedLevel = null;
-    mallView.classList.add("hidden");
-    detailView.classList.add("hidden");
+    hideAllViews();
     levelView.classList.remove("hidden");
     render();
 }
 function goMalls() {
-    selectedMall = null;
-    selectedLevel = null;
-    levelView.classList.add("hidden");
-    detailView.classList.add("hidden");
-    mallView.classList.remove("hidden");
+    openPage("malls");
     render();
 }
 function openLevel(lvl) {
     selectedLevel = lvl;
-    levelView.classList.add("hidden");
+    hideAllViews();
     detailView.classList.remove("hidden");
     render();
 }
 function goLevels() {
     selectedLevel = null;
-    detailView.classList.add("hidden");
+    hideAllViews();
     levelView.classList.remove("hidden");
     render();
 }
@@ -1193,7 +1348,6 @@ function fmtAvail(avail, total) {
     return avail === 0 ? "FULL" : (avail + "/" + total);
 }
 function render() {
-    // 1. Security Alerts
     alertBox.innerHTML = "";
     for (const a of (latestData.alerts || [])) {
         alertBox.appendChild(el("div", { class: "sec-alert" }, [
@@ -1204,7 +1358,6 @@ function render() {
             el("button", { class: "sec-btn", text: "Dismiss", onclick: () => dismissAlert(a.id) })
         ]));
     }
-    // 2. Active Reservations Banner
     pinBox.innerHTML = "";
     for (const [bid, b] of Object.entries(latestData.bays || {})) {
         if (b.status === "RESERVED" || b.status === "ALERT") {
@@ -1238,7 +1391,6 @@ function render() {
             ]));
         }
     }
-    // 3. Mall List View
     mallList.innerHTML = "";
     const filtered = getFilteredMalls();
     if (filtered.length === 0) {
@@ -1282,7 +1434,6 @@ function render() {
             ]));
         }
     }
-    // 4. Mall Levels / Wings View
     if (selectedMall && latestData.malls[selectedMall]) {
         const mcfg = latestData.malls[selectedMall];
         mallHeaderTitle.textContent = mcfg.name;
@@ -1323,7 +1474,6 @@ function render() {
             ]));
         }
     }
-    // 5. Bay Grid Detail View
     if (selectedMall && selectedLevel) {
         const mcfg = latestData.malls[selectedMall];
         detailTitle.textContent = mcfg.name + " (" + selectedLevel + ")";

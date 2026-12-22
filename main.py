@@ -1,9 +1,13 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-import asyncio, random, time, httpx, sqlite3
+import asyncio, os, random, time, httpx, sqlite3
 
 app = FastAPI()
+
+if os.path.isdir("images"):
+    app.mount("/images", StaticFiles(directory="images"), name="images")
 
 # CHANGE THIS to your exact ntfy topic name:
 NTFY_TOPIC = "mall-parking-guard-1188"
@@ -14,7 +18,7 @@ RESERVE_MINUTES = 30
 DB_PATH = "parking_multimall.db"
 
 # Ordered from central KL outwards via "kl_rank".
-# Real GPS "coords" are populated for "Nearest to Me" sorting & multi-app navigation.
+# Put local photos in ./images/ (e.g., images/pavilion.jpg) if you want offline card backgrounds.
 MALLS = {
     "PAV": {
         "name": "Pavilion KL",
@@ -22,6 +26,7 @@ MALLS = {
         "city": "Bukit Bintang, Kuala Lumpur",
         "coords": "3.1492,101.7135",
         "kl_rank": 1,
+        "image": "/images/pavilion.jpg",
         "tag": "Premier Luxury • Valet & DC Fast Charge",
         "levels": {
             "B1": "Basement 1 - Couture & Main Entrance",
@@ -48,6 +53,7 @@ MALLS = {
         "city": "Kuala Lumpur",
         "coords": "3.1175,101.6727",
         "kl_rank": 2,
+        "image": "/images/midvalley.jpg",
         "tag": "City Center • High-Demand Zones",
         "levels": {
             "B1": "Basement 1 - North Court & SOGO",
@@ -74,6 +80,7 @@ MALLS = {
         "city": "Bandar Utama, Petaling Jaya",
         "coords": "3.151201,101.614540",
         "kl_rank": 3,
+        "image": "/images/1utama.jpg",
         "tag": "New & Old Wing • Multi-Zone EV Hub",
         "levels": {
             "B1": "Basement 1 - New Wing & Highstreet",
@@ -100,6 +107,7 @@ MALLS = {
         "city": "Petaling Jaya",
         "coords": "3.104963,101.595367",
         "kl_rank": 4,
+        "image": "/images/paradigm.jpg",
         "tag": "LDP Highway • Fast AC/DC Hub",
         "levels": {
             "B1": "Basement 1 - Lotus's & Food Court",
@@ -123,6 +131,7 @@ MALLS = {
         "city": "Bandar Sunway, Subang Jaya",
         "coords": "3.0725,101.6072",
         "kl_rank": 5,
+        "image": "/images/sunway.jpg",
         "tag": "Theme Park & Hotel Link • 120kW DC",
         "levels": {
             "B1": "Basement 1 - Blue Atrium & Ice Rink",
@@ -149,6 +158,7 @@ MALLS = {
         "city": "Putrajaya",
         "coords": "2.970534,101.713893",
         "kl_rank": 6,
+        "image": "/images/ioi.jpg",
         "tag": "Largest Mall • 120kW Superchargers",
         "levels": {
             "P1": "Zone P1 - East Wing & Ice Rink",
@@ -316,6 +326,7 @@ def get_full_state():
             "city": cfg["city"],
             "coords": cfg.get("coords", ""),
             "kl_rank": cfg.get("kl_rank", 99),
+            "image": cfg.get("image", "") if os.path.isfile(cfg.get("image", "").lstrip("/")) else "",
             "tag": cfg["tag"],
             "levels": cfg["levels"],
             "level_coords": cfg.get("level_coords", {}),
@@ -461,26 +472,59 @@ async def start_sim():
 
 JS_APP = """
 const CSS = `
+:root {
+  --bg: #111827;
+  --bg-elev: #0f172a;
+  --surface: #1f2937;
+  --surface-2: #111827;
+  --border: #374151;
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --chip-bg: #1f2937;
+  --chip-text: #e5e7eb;
+  --scrim-start: rgba(17,24,39,0.92);
+  --scrim-mid: rgba(17,24,39,0.72);
+  --scrim-end: rgba(17,24,39,0.84);
+  --badge-bg: rgba(17,24,39,0.78);
+}
+body.light {
+  --bg: #f3f4f6;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --border: #d1d5db;
+  --text: #111827;
+  --muted: #4b5563;
+  --chip-bg: #ffffff;
+  --chip-text: #1f2937;
+  --scrim-start: rgba(255,255,255,0.94);
+  --scrim-mid: rgba(255,255,255,0.80);
+  --scrim-end: rgba(255,255,255,0.90);
+  --badge-bg: rgba(255,255,255,0.88);
+}
 * { box-sizing: border-box; }
-body { font-family: -apple-system, sans-serif; background: #111827; color: #fff; margin: 0; padding: 18px 18px 95px; }
+body { font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 18px 18px 95px; transition: background 0.2s, color 0.2s; }
 .wrap { max-width: 780px; margin: 0 auto; }
-h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
-.sub { text-align: center; color: #9ca3af; margin: 0 0 12px; font-size: 14px; }
+.header-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+h1 { text-align: center; margin: 0 auto; font-size: 25px; flex: 1; }
+.theme-btn { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+.theme-btn:hover { border-color: #8b5cf6; }
+.sub { text-align: center; color: var(--muted); margin: 0 0 12px; font-size: 14px; }
 .search-wrap { position: relative; margin-bottom: 10px; }
-.search-box { width: 100%; padding: 14px 44px 14px 16px; border-radius: 14px; border: 2px solid #374151; background: #1f2937; color: #fff; font-size: 15px; outline: none; transition: 0.15s; }
-.search-box:focus { border-color: #8b5cf6; background: #111827; }
-.clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: #374151; color: #fff; border: none; border-radius: 999px; width: 26px; height: 26px; font-weight: bold; cursor: pointer; font-size: 13px; }
+.search-box { width: 100%; padding: 14px 44px 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; outline: none; transition: 0.15s; }
+.search-box:focus { border-color: #8b5cf6; background: var(--surface-2); }
+.clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: var(--border); color: var(--text); border: none; border-radius: 999px; width: 26px; height: 26px; font-weight: bold; cursor: pointer; font-size: 13px; }
 .sort-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.sort-label { color: #9ca3af; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-right: 2px; }
-.sort-btn { background: #1f2937; color: #e5e7eb; border: 1.5px solid #374151; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+.sort-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-right: 2px; }
+.sort-btn { background: var(--chip-bg); color: var(--chip-text); border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s; }
 .sort-btn:hover { border-color: #8b5cf6; }
 .sort-btn.active { background: #6d28d9; border-color: #a78bfa; color: #fff; }
-.sort-status { color: #fbbf24; font-size: 12px; margin: 0 0 10px; }
+.sort-status { color: #d97706; font-size: 12px; margin: 0 0 10px; }
 .sec-alert { background: #7f1d1d; border: 2px solid #f87171; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sec-title { font-weight: 800; color: #fecaca; font-size: 13px; text-transform: uppercase; margin: 0 0 4px; }
 .sec-msg { font-size: 14px; margin: 0; color: #fff; }
 .sec-btn { background: #ef4444; color: #fff; border: 1px solid #fca5a5; border-radius: 10px; padding: 8px 12px; font-weight: bold; cursor: pointer; }
-.pin { background: #4c1d95; border: 2px solid #a78bfa; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pin { background: #4c1d95; border: 2px solid #a78bfa; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: #fff; }
 .pin-tag { background: #111827; color: #facc15; padding: 3px 8px; border-radius: 6px; font-family: monospace; font-weight: bold; font-size: 13px; }
 .pay-badge { background: rgba(255,255,255,0.12); color: #e9d5ff; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-left: 6px; }
 .gate-ok { color: #34d399; font-weight: bold; font-size: 12px; margin-top: 2px; }
@@ -491,32 +535,43 @@ h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
 .nav-btn:hover { background: #2563eb; }
 .pin-actions .nav-btn, .top-bar .nav-btn { margin-top: 0; padding: 8px 12px; border-radius: 10px; }
 .list { display: flex; flex-direction: column; gap: 14px; }
-.card { background: #1f2937; border: 2px solid #374151; border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; transition: 0.15s; }
+.card { position: relative; overflow: hidden; background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; transition: 0.15s; }
 .card:hover { border-color: #8b5cf6; }
+.card.mall-card.has-photo { min-height: 132px; background-size: cover; background-position: center; }
+.card.mall-card.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--scrim-start) 0%, var(--scrim-mid) 60%, var(--scrim-end) 100%); z-index: 0; }
+.card.mall-card.has-photo > * { position: relative; z-index: 1; }
+.card.mall-card.has-photo .badge { background: var(--badge-bg); border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; }
 .lname { font-size: 20px; font-weight: bold; margin: 0; }
-.ldesc { color: #9ca3af; font-size: 13px; margin: 4px 0 0; }
-.mtag { display: inline-block; background: #111827; color: #93c5fd; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 6px; font-weight: 600; }
+.ldesc { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.mtag { display: inline-block; background: var(--surface-2); color: #2563eb; border: 1px solid var(--border); font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 6px; font-weight: 600; }
+body:not(.light) .mtag { color: #93c5fd; }
 .dist-tag { display: inline-block; background: #064e3b; color: #6ee7b7; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 6px; margin-left: 6px; font-weight: 700; }
-.badges { display: flex; gap: 14px; flex-shrink: 0; }
+.badges { display: flex; gap: 10px; flex-shrink: 0; }
 .badge { text-align: right; min-width: 72px; margin: 0; }
 .bnum { font-size: 21px; font-weight: bold; color: #10b981; }
-.bnum.ev { color: #facc15; }
+body.light .bnum { color: #059669; }
+.bnum.ev { color: #eab308; }
+body:not(.light) .bnum.ev { color: #facc15; }
 .bnum.full { color: #ef4444; }
-.blabel { font-size: 11px; color: #9ca3af; text-transform: uppercase; }
-.empty-msg { text-align: center; color: #9ca3af; padding: 28px; background: #1f2937; border-radius: 16px; }
+.blabel { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+.empty-msg { text-align: center; color: var(--muted); padding: 28px; background: var(--surface); border-radius: 16px; }
 .hidden { display: none !important; }
-.back { background: #374151; color: #fff; border: none; border-radius: 12px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 14px; }
+.back { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.top-bar .back { margin: 0; }
+.mall-banner { position: relative; overflow: hidden; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; border: 2px solid var(--border); background: var(--surface); background-size: cover; background-position: center; }
+.mall-banner.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--scrim-mid) 0%, var(--scrim-start) 100%); z-index: 0; }
+.mall-banner.has-photo > * { position: relative; z-index: 1; }
+.mall-banner .sub { margin-bottom: 0; }
 .dhead { text-align: center; margin-bottom: 16px; }
 .dtitle { font-size: 22px; font-weight: bold; margin: 0; }
-.dstats { color: #9ca3af; font-size: 15px; margin: 6px 0 0; }
+.dstats { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
 .rnum { color: #10b981; font-weight: bold; }
-.enum { color: #facc15; font-weight: bold; }
-.stitle { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin: 18px 0 10px; font-weight: 700; }
-.stitle.ev { color: #facc15; }
+.enum { color: #eab308; font-weight: bold; }
+.stitle { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 18px 0 10px; font-weight: 700; }
+.stitle.ev { color: #eab308; }
+body:not(.light) .stitle.ev { color: #facc15; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
-.bay { padding: 15px 10px; border-radius: 14px; font-weight: bold; text-align: center; transition: 0.2s; }
+.bay { padding: 15px 10px; border-radius: 14px; font-weight: bold; text-align: center; transition: 0.2s; color: #fff; }
 .bid { font-size: 15px; margin: 0 0 4px; }
 .bpwr { display: inline-block; background: rgba(0,0,0,0.35); color: #fde047; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin: 2px 0 6px; }
 .bplate { display: inline-block; background: #111827; color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 6px; font-family: monospace; font-size: 12px; margin: 4px 0; }
@@ -527,34 +582,35 @@ h1 { text-align: center; margin: 0 0 4px; font-size: 25px; }
 .OCCUPIED { background: #dc2626; border: 2px solid #f87171; opacity: 0.9; }
 .RESERVED { background: #6d28d9; border: 2px solid #c4b5fd; }
 .ALERT { background: #b91c1c; border: 3px solid #facc15; }
-.OFFLINE { background: #374151; border: 2px solid #6b7280; color: #9ca3af; }
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-.modal { background: #1f2937; border: 2px solid #4b5563; border-radius: 18px; padding: 22px; max-width: 420px; width: 100%; text-align: center; max-height: 92vh; overflow-y: auto; }
+.OFFLINE { background: #4b5563; border: 2px solid #6b7280; color: #e5e7eb; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 18px; padding: 22px; max-width: 420px; width: 100%; text-align: center; max-height: 92vh; overflow-y: auto; }
 .map-choices { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-.map-choice-btn { background: #111827; border: 2px solid #374151; color: #fff; border-radius: 12px; padding: 13px 14px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-.map-choice-btn:hover { border-color: #60a5fa; background: #1e3a8a; }
-.m-price { font-size: 26px; font-weight: bold; color: #facc15; margin: 6px 0 12px; }
-.plate-input { width: 100%; padding: 11px; border-radius: 10px; border: 2px solid #6d28d9; background: #111827; color: #fff; font-size: 17px; font-weight: bold; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
-.pay-label { text-align: left; font-size: 12px; text-transform: uppercase; color: #9ca3af; font-weight: 700; margin: 0 0 8px; }
+.map-choice-btn { background: var(--surface-2); border: 2px solid var(--border); color: var(--text); border-radius: 12px; padding: 13px 14px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.map-choice-btn:hover { border-color: #60a5fa; background: #1d4ed8; color: #fff; }
+.m-price { font-size: 26px; font-weight: bold; color: #eab308; margin: 6px 0 12px; }
+.plate-input { width: 100%; padding: 11px; border-radius: 10px; border: 2px solid #6d28d9; background: var(--surface-2); color: var(--text); font-size: 17px; font-weight: bold; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+.pay-label { text-align: left; font-size: 12px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
 .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.pay-opt { background: #111827; border: 2px solid #374151; border-radius: 12px; padding: 10px 8px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; }
-.pay-opt.selected { border-color: #a78bfa; background: #2e1065; }
+.pay-opt { background: var(--surface-2); border: 2px solid var(--border); border-radius: 12px; padding: 10px 8px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; }
+.pay-opt.selected { border-color: #a78bfa; background: #4c1d95; color: #fff; }
 .pay-dot { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; flex-shrink: 0; }
 .dot-tng { background: #005eb8; color: #fff; }
 .dot-mae { background: #ffc600; color: #111; }
 .dot-rhb { background: #0067b1; color: #7dd3fc; }
 .dot-card { background: #334155; color: #f8fafc; }
-.pay-name { font-size: 12px; font-weight: 700; color: #fff; }
-.pay-sub { font-size: 10px; color: #9ca3af; }
-.card-fields { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 10px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
-.card-fields input { background: #1f2937; border: 1px solid #4b5563; color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 13px; width: 100%; }
+.pay-name { font-size: 12px; font-weight: 700; }
+.pay-sub { font-size: 10px; color: var(--muted); }
+.pay-opt.selected .pay-sub { color: #e9d5ff; }
+.card-fields { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.card-fields input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 8px; font-size: 13px; width: 100%; }
 .card-row { display: flex; gap: 8px; }
 .m-btns { display: flex; gap: 10px; margin-top: 14px; }
 .m-btns button { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; }
-.btn-no { background: #374151; color: #fff; }
+.btn-no { background: var(--border); color: var(--text); }
 .btn-yes { background: #7c3aed; color: #fff; }
-.sim-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #334155; padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; z-index: 40; font-size: 12px; }
-.sim-bar input { background: #1e293b; border: 1px solid #475569; color: #fff; padding: 6px 10px; border-radius: 8px; width: 125px; text-transform: uppercase; font-weight: bold; }
+.sim-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-elev); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; z-index: 40; font-size: 12px; }
+.sim-bar input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; width: 125px; text-transform: uppercase; font-weight: bold; }
 .sim-bar button { background: #2563eb; color: #fff; border: none; padding: 7px 11px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; }
 .sim-bar button.warn { background: #d97706; }
 .sim-bar button.good { background: #059669; }
@@ -579,6 +635,22 @@ function el(tag, attrs, children) {
     }
     return node;
 }
+let themeMode = localStorage.getItem("theme_mode") || "dark"; // "dark" | "light"
+const themeBtn = el("button", {
+    class: "theme-btn",
+    text: themeMode === "light" ? "🌙 Dark Mode" : "☀️ Light Mode",
+    onclick: () => toggleTheme()
+});
+function applyTheme() {
+    document.body.classList.toggle("light", themeMode === "light");
+    themeBtn.textContent = themeMode === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+}
+function toggleTheme() {
+    themeMode = themeMode === "light" ? "dark" : "light";
+    localStorage.setItem("theme_mode", themeMode);
+    applyTheme();
+}
+applyTheme();
 function parseCoords(str) {
     if (!str) return null;
     const parts = str.split(",").map(Number);
@@ -613,7 +685,7 @@ function openMaps(appId, coords, fallbackQuery) {
 }
 let pendingMapTarget = null;
 const mapModalTitle = el("h2", { text: "Choose Navigation App", style: "margin:0 0 4px" });
-const mapModalDesc = el("p", { text: "Pick which app to open for directions.", style: "color:#9ca3af;margin:0;font-size:13px" });
+const mapModalDesc = el("p", { text: "Pick which app to open for directions.", style: "color:var(--muted);margin:0;font-size:13px" });
 function makeMapChoice(appId, subtitle) {
     return el("button", {
         class: "map-choice-btn",
@@ -751,7 +823,10 @@ const clearSearchBtn = el("button", {
 });
 const mallList = el("div", { id: "mall-list", class: "list" });
 const mallView = el("div", { id: "mall-view" }, [
-    el("h1", { text: "Mall Smart Parking" }),
+    el("div", { class: "header-row" }, [
+        el("h1", { text: "Mall Smart Parking" }),
+        themeBtn
+    ]),
     el("p", { class: "sub", text: "Search or tap a mall to view live bays & EV chargers" }),
     el("div", { class: "search-wrap" }, [searchInput, clearSearchBtn]),
     sortBar,
@@ -760,6 +835,7 @@ const mallView = el("div", { id: "mall-view" }, [
 ]);
 const mallHeaderTitle = el("h1", { text: "Mall Name" });
 const mallHeaderSub = el("p", { class: "sub", text: "Select a parking zone or level" });
+const mallBanner = el("div", { class: "mall-banner" }, [mallHeaderTitle, mallHeaderSub]);
 const mallNavSlot = el("div");
 const levelList = el("div", { id: "level-list", class: "list" });
 const levelView = el("div", { id: "level-view", class: "hidden" }, [
@@ -767,8 +843,7 @@ const levelView = el("div", { id: "level-view", class: "hidden" }, [
         el("button", { class: "back", text: "← Back to All Malls", onclick: () => goMalls() }),
         mallNavSlot
     ]),
-    mallHeaderTitle,
-    mallHeaderSub,
+    mallBanner,
     levelList
 ]);
 const detailTitle = el("p", { id: "detail-title", class: "dtitle", text: "Level" });
@@ -794,7 +869,7 @@ const detailView = el("div", { id: "detail-view", class: "hidden" }, [
     regGrid
 ]);
 const mTitle = el("h2", { id: "m-title", text: "Reserve Bay", style: "margin:0 0 4px" });
-const mDesc = el("p", { id: "m-desc", style: "color:#9ca3af;margin:0;font-size:13px" });
+const mDesc = el("p", { id: "m-desc", style: "color:var(--muted);margin:0;font-size:13px" });
 const mPrice = el("p", { id: "m-price", class: "m-price", text: "RM 5.00" });
 const plateInput = el("input", { id: "plate-input", class: "plate-input", placeholder: "ENTER PLATE (E.G. VAB1234)" });
 const cardNumInput = el("input", { id: "card-num", placeholder: "Card Number (e.g. 4532 •••• 8891)", maxlength: "19" });
@@ -835,7 +910,7 @@ const modalBg = el("div", { id: "modal", class: "modal-bg hidden" }, [
         el("p", { class: "pay-label", text: "Select Payment Method" }),
         el("div", { class: "pay-grid" }, payOptNodes),
         cardFields,
-        el("p", { style: "color:#9ca3af;font-size:11px;margin:0", text: "30-minute hold • ANPR entry gate verification included" }),
+        el("p", { style: "color:var(--muted);font-size:11px;margin:0", text: "30-minute hold • ANPR entry gate verification included" }),
         el("div", { class: "m-btns" }, [
             el("button", { class: "btn-no", text: "Cancel", onclick: () => closeModal() }),
             payBtn
@@ -845,7 +920,7 @@ const modalBg = el("div", { id: "modal", class: "modal-bg hidden" }, [
 const simPlate = el("input", { id: "sim-plate", placeholder: "Plate (VAB1234)" });
 const simBay = el("input", { id: "sim-bay", placeholder: "Bay (1UT-B1-A01)" });
 const simBar = el("div", { class: "sim-bar" }, [
-    el("span", { style: "color:#94a3b8;font-weight:bold", text: "Hardware Test:" }),
+    el("span", { style: "color:var(--muted);font-weight:bold", text: "Hardware Test:" }),
     simPlate,
     el("button", { class: "good", text: "1. ANPR Gate Scan", onclick: () => simGate() }),
     simBay,
@@ -1061,7 +1136,15 @@ function render() {
             const evAvail = mBays.filter(b => b.is_ev && b.status === "AVAILABLE").length;
             const evTotal = mBays.filter(b => b.is_ev).length;
             const distKm = getMallDistanceKm(mcfg);
-            mallList.appendChild(el("div", { class: "card", onclick: () => openMall(mid) }, [
+            const hasPhoto = Boolean(mcfg.image);
+            const cardAttrs = {
+                class: "card mall-card" + (hasPhoto ? " has-photo" : ""),
+                onclick: () => openMall(mid)
+            };
+            if (hasPhoto) {
+                cardAttrs.style = "background-image: url('" + mcfg.image.replace(/'/g, "%27") + "')";
+            }
+            mallList.appendChild(el("div", cardAttrs, [
                 el("div", {}, [
                     el("p", { class: "lname", text: mcfg.name }),
                     el("p", { class: "ldesc", text: mcfg.city }),
@@ -1089,6 +1172,13 @@ function render() {
         const mcfg = latestData.malls[selectedMall];
         mallHeaderTitle.textContent = mcfg.name;
         mallHeaderSub.textContent = mcfg.city + " • Standard RM" + mcfg.reg_fee.toFixed(2) + " | EV RM" + mcfg.ev_fee.toFixed(2);
+        if (mcfg.image) {
+            mallBanner.classList.add("has-photo");
+            mallBanner.style.backgroundImage = "url('" + mcfg.image.replace(/'/g, "%27") + "')";
+        } else {
+            mallBanner.classList.remove("has-photo");
+            mallBanner.style.backgroundImage = "";
+        }
         mallNavSlot.innerHTML = "";
         mallNavSlot.appendChild(makeNavBtn("📍 Navigate", mcfg.coords, mcfg.name + " " + mcfg.city, mcfg.name));
         levelList.innerHTML = "";
@@ -1167,4 +1257,5 @@ async def index():
     return (
         "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>Mall Smart Parking</title></head><body><script>" + JS_APP + "</script></body></html>"
+    )
     )

@@ -824,7 +824,7 @@ const clearSearchBtn = el("button", {
 const mallList = el("div", { id: "mall-list", class: "list" });
 const mallView = el("div", { id: "mall-view" }, [
     el("div", { class: "header-row" }, [
-        el("h1", { text: "Mall Smart Parking" }),
+        el("h1", { text: "Save Your Parking Spot Now" }),
         themeBtn
     ]),
     el("p", { class: "sub", text: "Search or tap a mall to view live bays & EV chargers" }),
@@ -1256,5 +1256,5 @@ setInterval(refreshNow, 1500);
 async def index():
     return (
         "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"
-        "<title>Mall Smart Parking</title></head><body><script>" + JS_APP + "</script></body></html>"
+        "<title>Save Your Parking Spot Now</title></head><body><script>" + JS_APP + "</script></body></html>"
     )
